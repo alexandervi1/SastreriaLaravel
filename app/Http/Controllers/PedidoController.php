@@ -14,7 +14,8 @@ class PedidoController extends Controller
 
     public function show($id)
     {
-        $pedido = Pedido::with(['lineas'])->where('usuario_id', auth()->id())->findOrFail($id);
+        // lineas.producto: la ficha muestra la miniatura y el enlace a la pieza.
+        $pedido = Pedido::with(['lineas.producto'])->where('usuario_id', auth()->id())->findOrFail($id);
 
         return view('pedidos.show', compact('pedido'));
     }

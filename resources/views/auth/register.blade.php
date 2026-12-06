@@ -1,86 +1,165 @@
 @extends('layouts.app')
 
-@section('title', 'Registro de Cliente')
+@section('title', 'Crear cuenta')
+
+@section('body_class', 'tienda auth-page')
 
 @section('content')
-<div class="row justify-content-center my-5">
-    <div class="col-md-7">
-        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
-            <div class="card-header border-0 text-center py-4 bg-white">
-                <img src="{{ asset($negocio['logo']) }}" alt="Logo" class="img-fluid mb-3" style="max-height: 80px;">
-                <hr class="mx-5">
-                <h3 class="mb-0 fw-bold text-brand">Registro de Clientes</h3>
-                <hr class="mx-5">
+<div class="auth auth--wide">
+
+    <header class="auth__head">
+        <span class="eyebrow">Nuevo cliente</span>
+        <h1 class="auth__title">Crear cuenta</h1>
+        <p class="auth__lead">Guardamos tus medidas, tus citas y el historial de cada prenda.</p>
+    </header>
+
+    <div class="sheet">
+        @if ($errors->any())
+            <div class="alert alert-danger" role="alert">
+                <ul class="mb-0 ps-3">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
             </div>
-            <div class="card-body p-4 pt-0">
-                @if ($errors->any())
-                    <div class="alert alert-danger py-2 small">
-                        <ul class="mb-0 ps-3">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
+        @endif
 
-                <form action="{{ route('register') }}" method="POST">
-                    @csrf
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <label for="nombre_completo" class="form-label fw-bold">Nombre Completo</label>
-                            <input type="text" class="form-control py-2" id="nombre_completo" name="nombre_completo" value="{{ old('nombre_completo') }}" required placeholder="Ej. Juan Pérez" style="border-radius: 8px;">
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <label for="nombre_usuario" class="form-label fw-bold">Nombre de Usuario</label>
-                            <input type="text" class="form-control py-2" id="nombre_usuario" name="nombre_usuario" value="{{ old('nombre_usuario') }}" required placeholder="Para iniciar sesión" style="border-radius: 8px;">
-                        </div>
+        <form action="{{ route('register') }}" method="POST">
+            @csrf
 
-                        <div class="col-md-6">
-                            <label for="identificacion" class="form-label fw-bold">Cédula / RUC</label>
-                            <input type="text" class="form-control py-2" id="identificacion" name="identificacion" value="{{ old('identificacion') }}" required minlength="10" maxlength="13" placeholder="Ej. 1312345678" style="border-radius: 8px;">
-                        </div>
+            <div class="form-section">
+                <h2 class="form-section__title">
+                    <i class="fas fa-id-card" aria-hidden="true"></i> Identificación
+                </h2>
 
-                        <div class="col-md-6">
-                            <label for="correo" class="form-label fw-bold">Correo Electrónico</label>
-                            <input type="email" class="form-control py-2" id="correo" name="correo" value="{{ old('correo') }}" required placeholder="ejemplo@correo.com" style="border-radius: 8px;">
-                        </div>
-
-                        <div class="col-md-6">
-                            <label for="telefono" class="form-label fw-bold">Teléfono</label>
-                            <input type="text" class="form-control py-2" id="telefono" name="telefono" value="{{ old('telefono') }}" maxlength="10" placeholder="099xxxxxxx" style="border-radius: 8px;">
-                        </div>
-
-                        <div class="col-12">
-                            <label for="direccion" class="form-label fw-bold">Dirección Completa</label>
-                            <input type="text" class="form-control py-2" id="direccion" name="direccion" value="{{ old('direccion') }}" required placeholder="Ej. Av. Principal 123 y Calle Secundaria" style="border-radius: 8px;">
-                        </div>
-
-                        <div class="col-md-6">
-                            <label for="password" class="form-label fw-bold">Contraseña</label>
-                            <input type="password" class="form-control py-2" id="password" name="password" required minlength="8" placeholder="Mínimo 8 caracteres" style="border-radius: 8px;">
-                        </div>
-
-                        <div class="col-md-6">
-                            <label for="password_confirmation" class="form-label fw-bold">Confirmar Contraseña</label>
-                            <input type="password" class="form-control py-2" id="password_confirmation" name="password_confirmation" required minlength="6" placeholder="Repite la contraseña" style="border-radius: 8px;">
-                        </div>
+                <div class="field-grid field-grid--pair">
+                    <div class="field-grid__span-2">
+                        <label for="nombre_completo" class="form-label">Nombre completo</label>
+                        <input type="text"
+                               class="form-control"
+                               id="nombre_completo"
+                               name="nombre_completo"
+                               value="{{ old('nombre_completo') }}"
+                               placeholder="Ej. Juan Pérez"
+                               autocomplete="name"
+                               required>
                     </div>
 
-                    <div class="mt-4 text-center">
-                        <button type="submit" class="btn btn-primary btn-lg px-5 fw-bold shadow-sm">
-                            <i class="fas fa-user-plus me-2"></i> Registrarse
-                        </button>
+                    <div>
+                        <label for="nombre_usuario" class="form-label">Nombre de usuario</label>
+                        <input type="text"
+                               class="form-control"
+                               id="nombre_usuario"
+                               name="nombre_usuario"
+                               value="{{ old('nombre_usuario') }}"
+                               placeholder="Para iniciar sesión"
+                               autocomplete="username"
+                               required>
                     </div>
-                </form>
+
+                    <div>
+                        <label for="identificacion" class="form-label">Cédula / RUC</label>
+                        <input type="text"
+                               class="form-control"
+                               id="identificacion"
+                               name="identificacion"
+                               value="{{ old('identificacion') }}"
+                               placeholder="Ej. 1312345678"
+                               minlength="10"
+                               maxlength="13"
+                               inputmode="numeric"
+                               required>
+                    </div>
+
+                    <div>
+                        <label for="correo" class="form-label">Correo electrónico</label>
+                        <input type="email"
+                               class="form-control"
+                               id="correo"
+                               name="correo"
+                               value="{{ old('correo') }}"
+                               placeholder="ejemplo@correo.com"
+                               autocomplete="email"
+                               required>
+                    </div>
+
+                    <div>
+                        <label for="telefono" class="form-label">Teléfono</label>
+                        <input type="tel"
+                               class="form-control"
+                               id="telefono"
+                               name="telefono"
+                               value="{{ old('telefono') }}"
+                               placeholder="0999999999"
+                               maxlength="10"
+                               inputmode="tel"
+                               autocomplete="tel">
+                    </div>
+
+                    <div class="field-grid__span-2">
+                        <label for="direccion" class="form-label">Dirección completa</label>
+                        <input type="text"
+                               class="form-control"
+                               id="direccion"
+                               name="direccion"
+                               value="{{ old('direccion') }}"
+                               placeholder="Ej. Av. Principal 123 y Calle Secundaria"
+                               autocomplete="street-address"
+                               required>
+                    </div>
+                </div>
             </div>
-            <div class="card-footer bg-light text-center py-3 border-0">
-                <p class="mb-0 text-muted">¿Ya tienes cuenta? <a href="{{ route('login') }}" class="fw-bold text-decoration-none text-brand">Inicia sesión aquí</a></p>
+
+            <div class="form-section">
+                <h2 class="form-section__title">
+                    <i class="fas fa-lock" aria-hidden="true"></i> Acceso
+                </h2>
+
+                <div class="field-grid field-grid--pair">
+                    <div>
+                        <label for="password" class="form-label">Contraseña</label>
+                        <input type="password"
+                               class="form-control"
+                               id="password"
+                               name="password"
+                               placeholder="Mínimo 8 caracteres"
+                               minlength="8"
+                               autocomplete="new-password"
+                               required>
+                    </div>
+
+                    <div>
+                        <label for="password_confirmation" class="form-label">Confirmar contraseña</label>
+                        <input type="password"
+                               class="form-control"
+                               id="password_confirmation"
+                               name="password_confirmation"
+                               placeholder="Repite la contraseña"
+                               minlength="8"
+                               autocomplete="new-password"
+                               required>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="text-center mt-3">
-            <a href="{{ route('home') }}" class="text-secondary text-decoration-none small"><i class="fas fa-arrow-left me-1"></i> Volver al Inicio</a>
-        </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-user-plus me-2" aria-hidden="true"></i> Registrarme
+                </button>
+            </div>
+        </form>
     </div>
+
+    <p class="auth__foot">
+        ¿Ya tienes cuenta?
+        <a href="{{ route('login') }}">Inicia sesión</a>
+    </p>
+
+    <div class="auth__back">
+        <a href="{{ route('home') }}" class="link-arrow">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i> Volver al inicio
+        </a>
+    </div>
+
 </div>
 @endsection

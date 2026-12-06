@@ -1,48 +1,66 @@
 @extends('layouts.app')
 
-@section('title', 'Iniciar Sesión')
+@section('title', 'Iniciar sesión')
+
+@section('body_class', 'tienda auth-page')
 
 @section('content')
-<div class="row justify-content-center my-5">
-    <div class="col-md-5">
-        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
-            <div class="card-header border-0 text-center py-4 bg-white">
-                <img src="{{ asset($negocio['logo']) }}" alt="Logo" class="img-fluid mb-3" style="max-height: 80px;">
-                <hr class="mx-5">
-                <h3 class="mb-0 fw-bold text-brand">Iniciar Sesión</h3>
-                <hr class="mx-5">
-            </div>
-            <div class="card-body p-4 pt-0">
-                @if($errors->has('login_error'))
-                    <div class="alert alert-danger py-2 small">{{ $errors->first('login_error') }}</div>
-                @endif
-                
-                <form action="{{ route('login') }}" method="POST">
-                    @csrf
-                    <div class="mb-3">
-                        <label for="nombre_usuario" class="form-label fw-bold">Usuario o correo</label>
-                        <input type="text" class="form-control py-2" id="nombre_usuario" name="nombre_usuario" value="{{ old('nombre_usuario') }}" required autofocus placeholder="Tu usuario o correo electrónico" style="border-radius: 8px;">
-                    </div>
-                    
-                    <div class="mb-4">
-                        <label for="password" class="form-label fw-bold">Contraseña</label>
-                        <input type="password" class="form-control py-2" id="password" name="password" required placeholder="Tu contraseña" style="border-radius: 8px;">
-                    </div>
+<div class="auth">
 
-                    <div class="d-grid shadow-sm">
-                        <button type="submit" class="btn btn-primary py-3 fw-bold">
-                            <i class="fas fa-sign-in-alt me-2"></i> Iniciar Sesión
-                        </button>
-                    </div>
-                </form>
+    <header class="auth__head">
+        <span class="eyebrow">Acceso de clientes</span>
+        <h1 class="auth__title">Iniciar sesión</h1>
+        <p class="auth__lead">Tus pedidos, tus medidas y tus citas con el taller, en un solo lugar.</p>
+    </header>
+
+    <div class="sheet">
+        @if($errors->any())
+            <div class="alert alert-danger" role="alert">
+                {{ $errors->first() }}
             </div>
-            <div class="card-footer bg-light text-center py-3 border-0">
-                <p class="mb-0 text-muted">¿No tienes una cuenta? <a href="{{ route('register') }}" class="fw-bold text-decoration-none text-brand">Regístrate aquí</a></p>
+        @endif
+
+        <form action="{{ route('login') }}" method="POST">
+            @csrf
+
+            <div class="field">
+                <label for="nombre_usuario" class="form-label">Usuario o correo</label>
+                <input type="text"
+                       class="form-control @error('nombre_usuario') is-invalid @enderror"
+                       id="nombre_usuario"
+                       name="nombre_usuario"
+                       value="{{ old('nombre_usuario') }}"
+                       placeholder="Tu usuario o correo electrónico"
+                       autocomplete="username"
+                       required
+                       autofocus>
             </div>
-        </div>
-        <div class="text-center mt-3">
-            <a href="{{ route('home') }}" class="text-secondary text-decoration-none small"><i class="fas fa-arrow-left me-1"></i> Volver al Inicio</a>
-        </div>
+
+            <div class="field">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password"
+                       class="form-control @error('password') is-invalid @enderror"
+                       id="password"
+                       name="password"
+                       placeholder="Tu contraseña"
+                       autocomplete="current-password"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth__submit">Entrar</button>
+        </form>
     </div>
+
+    <p class="auth__foot">
+        ¿Todavía no tienes cuenta?
+        <a href="{{ route('register') }}">Crea la tuya</a>
+    </p>
+
+    <div class="auth__back">
+        <a href="{{ route('home') }}" class="link-arrow">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i> Volver al inicio
+        </a>
+    </div>
+
 </div>
 @endsection

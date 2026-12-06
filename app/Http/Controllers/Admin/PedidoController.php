@@ -43,7 +43,8 @@ class PedidoController extends Controller
 
     public function show($id)
     {
-        $pedido = Pedido::with(['usuario', 'lineas'])->findOrFail($id);
+        // lineas.producto: la vista pinta la miniatura de cada línea.
+        $pedido = Pedido::with(['usuario', 'lineas.producto'])->findOrFail($id);
         return view('admin.pedidos.show', compact('pedido'));
     }
 

@@ -3,22 +3,30 @@
 @section('title', 'Nuevo perfil de medidas')
 
 @section('content')
-<div class="card border-0 shadow-sm rounded-4">
-    <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
-        <h5 class="mb-0 fw-bold"><i class="fas fa-ruler-combined text-primary me-2"></i> Nuevo perfil de medidas</h5>
-        <a href="{{ route('medidas.index') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Volver</a>
+<div class="section-head">
+    <div>
+        <span class="eyebrow">Perfiles</span>
+        <h1 class="section-head__title">Nuevo perfil de medidas</h1>
+        <p class="section-head__lead">
+            Con cinta métrica y sin ropa gruesa. Si dudas en algún punto, deja el campo vacío: lo tomamos en la cita.
+        </p>
     </div>
-    <div class="card-body p-4 p-md-5">
-        <form action="{{ route('medidas.store') }}" method="POST">
-            @csrf
-            @include('medidas._form')
-            <div class="text-end border-top pt-4 mt-4">
-                <a href="{{ route('medidas.index') }}" class="btn btn-light btn-lg px-4 me-2">Cancelar</a>
-                <button type="submit" class="btn btn-primary btn-lg px-5 fw-bold shadow">
-                    <i class="fas fa-save me-2"></i> Guardar medidas
-                </button>
-            </div>
-        </form>
-    </div>
+    <a href="{{ route('medidas.index') }}" class="link-arrow">
+        Mis medidas <i class="fas fa-arrow-right" aria-hidden="true"></i>
+    </a>
+</div>
+
+<div class="sheet">
+    <form action="{{ route('medidas.store') }}" method="POST">
+        @csrf
+        @include('medidas._form')
+
+        <div class="form-actions">
+            <a href="{{ route('medidas.index') }}" class="btn btn-outline-gold">Cancelar</a>
+            <button type="submit" class="btn btn-primary px-4">
+                <i class="fas fa-save me-2" aria-hidden="true"></i>Guardar medidas
+            </button>
+        </div>
+    </form>
 </div>
 @endsection

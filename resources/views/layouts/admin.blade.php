@@ -15,7 +15,7 @@
     <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     @stack('styles')
 </head>
-<body class="bg-body-tertiary">
+<body class="bg-body-tertiary admin">
 
     @include('partials.admin_navbar')
 
@@ -146,8 +146,8 @@
 
             <!-- Main Content -->
             <main class="col-lg-10 px-md-4 py-4">
-                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom">
-                    <h1 class="h2">@yield('title', 'Dashboard')</h1>
+                <div class="admin-head">
+                    <h1 class="admin-head__title">@yield('title', 'Dashboard')</h1>
                     @yield('actions')
                 </div>
 

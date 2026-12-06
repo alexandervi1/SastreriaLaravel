@@ -1,295 +1,231 @@
 @extends('layouts.admin')
 
-@section('title', 'Panel Inteligente')
+@section('title', 'Panel')
 
 @section('content')
-<div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 mb-4">
-    <!-- Resumen de Productos -->
-    <div class="col">
-        <div class="card h-100 rounded-4 border-0 shadow-sm stat-card stat-card-brand">
-            <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h6 class="text-uppercase fw-bold stat-label mb-0">Total Productos</h6>
-                    <i class="fas fa-shirt fa-2x opacity-75"></i>
-                </div>
-                <h2 class="display-5 fw-bold mb-0">{{ $totalProductos }}</h2>
-            </div>
-            <div class="card-footer bg-transparent border-0 pt-0 px-4 pb-4">
-                <a href="{{ route('admin.productos.index') }}" class="text-white text-decoration-none small text-uppercase fw-bold">Ver Catálogo <i class="fas fa-arrow-right ms-1"></i></a>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Resumen de Clientes -->
-    <div class="col">
-        <div class="card h-100 rounded-4 border-0 shadow-sm stat-card stat-card-navy">
-            <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h6 class="text-uppercase fw-bold stat-label mb-0">Clientes Reales</h6>
-                    <i class="fas fa-users fa-2x opacity-75"></i>
-                </div>
-                <h2 class="display-5 fw-bold mb-0">{{ $totalClientes }}</h2>
-            </div>
-            <div class="card-footer bg-transparent border-0 pt-0 px-4 pb-4">
-                <a href="{{ route('admin.clientes.index') }}" class="text-white text-decoration-none small text-uppercase fw-bold">Gestionar <i class="fas fa-arrow-right ms-1"></i></a>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Resumen de Pedidos -->
-    <div class="col">
-        <div class="card h-100 rounded-4 border-0 shadow-sm stat-card stat-card-deep">
-            <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h6 class="text-uppercase fw-bold stat-label mb-0">Total Pedidos</h6>
-                    <i class="fas fa-box-open fa-2x opacity-75"></i>
-                </div>
-                <h2 class="display-5 fw-bold mb-0">{{ $totalPedidos }}</h2>
-            </div>
-            <div class="card-footer bg-transparent border-0 pt-0 px-4 pb-4">
-                <a href="{{ route('admin.pedidos.index') }}" class="text-white text-decoration-none small text-uppercase fw-bold">Ver Despachos <i class="fas fa-arrow-right ms-1"></i></a>
-            </div>
-        </div>
-    </div>
 
-    <!-- Citas de hoy -->
-    <div class="col">
-        <div class="card h-100 rounded-4 border-0 shadow-sm stat-card stat-card-navy">
-            <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h6 class="text-uppercase fw-bold stat-label mb-0">Citas de hoy</h6>
-                    <i class="fas fa-calendar-check fa-2x opacity-75"></i>
-                </div>
-                <h2 class="display-5 fw-bold mb-0">{{ $citasHoy }}</h2>
-            </div>
-            <div class="card-footer bg-transparent border-0 pt-0 px-4 pb-4">
-                <a href="{{ route('admin.citas.index') }}" class="text-white text-decoration-none small text-uppercase fw-bold">Ver agenda <i class="fas fa-arrow-right ms-1"></i></a>
-            </div>
-        </div>
-    </div>
+{{-- Banda de cifras: cinco celdas, un solo bloque. --}}
+<section class="kpi" aria-label="Resumen del taller">
+    <a class="kpi__cell" href="{{ route('admin.productos.index') }}">
+        <span class="kpi__label">Productos</span>
+        <span class="kpi__value">{{ $totalProductos }}</span>
+        <span class="kpi__link">Ver catálogo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+    </a>
 
-    <!-- Resumen de Ingresos -->
-    <div class="col">
-        <div class="card h-100 rounded-4 border-0 shadow-sm stat-card stat-card-sky">
-            <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h6 class="text-uppercase fw-bold stat-label mb-0">Ingresos Totales</h6>
-                    <i class="fas fa-dollar-sign fa-2x opacity-75"></i>
-                </div>
-                <h2 class="display-5 fw-bold mb-0">${{ number_format($ingresosTotales, 2) }}</h2>
-            </div>
-            <div class="card-footer bg-transparent border-0 pt-0 px-4 pb-4">
-                <a href="{{ route('admin.reportes.ventas') }}" class="small text-uppercase fw-bold text-decoration-none text-brand-strong"><i class="fas fa-chart-line me-1"></i> Reporte Financiero</a>
-            </div>
-        </div>
-    </div>
-</div>
+    <a class="kpi__cell" href="{{ route('admin.clientes.index') }}">
+        <span class="kpi__label">Clientes</span>
+        <span class="kpi__value">{{ $totalClientes }}</span>
+        <span class="kpi__link">Gestionar <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+    </a>
+
+    <a class="kpi__cell" href="{{ route('admin.pedidos.index') }}">
+        <span class="kpi__label">Pedidos</span>
+        <span class="kpi__value">{{ $totalPedidos }}</span>
+        <span class="kpi__link">Ver despachos <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+    </a>
+
+    <a class="kpi__cell" href="{{ route('admin.citas.index') }}">
+        <span class="kpi__label">Citas de hoy</span>
+        <span class="kpi__value">{{ $citasHoy }}</span>
+        <span class="kpi__link">Ver agenda <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+    </a>
+
+    <a class="kpi__cell kpi__cell--brand" href="{{ route('admin.reportes.ventas') }}">
+        <span class="kpi__label">Ingresos</span>
+        <span class="kpi__value kpi__value--money">${{ number_format($ingresosTotales, 2) }}</span>
+        <span class="kpi__link">Reporte financiero <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+    </a>
+</section>
 
 <div class="row g-4 mb-4">
-    <!-- Gráfico de Ventas Mensuales Analíticas -->
     <div class="col-12 {{ $ventaPorTalla ? 'col-xl-8' : '' }}">
-        <div class="card border-0 shadow-sm rounded-4 h-100">
-            <div class="card-header bg-white py-3 border-bottom d-flex align-items-center">
-                <i class="fas fa-chart-area text-primary fs-5 me-2"></i>
-                <h6 class="mb-0 fw-bold m-0 text-brand">Tendencia de Ingresos (Últimos 6 Meses)</h6>
+        <section class="panel h-100">
+            <div class="panel__head">
+                <div>
+                    <p class="panel__eyebrow">Últimos seis meses</p>
+                    <h2 class="panel__title">Tendencia de ingresos</h2>
+                </div>
+                <span class="panel__eyebrow">Sin pedidos cancelados</span>
             </div>
-            <div class="card-body p-4">
-                <!-- Lienzo del Gráfico (Chart.js interactivo) -->
-                <canvas id="ventasChart" height="250" data-labels="{{ json_encode($labelsGrafico) }}" data-values="{{ json_encode($datosGrafico) }}"></canvas>
+            <div class="panel__body">
+                <div class="chart-wrap">
+                    <canvas id="ventasChart"
+                            data-labels="{{ json_encode($labelsGrafico) }}"
+                            data-values="{{ json_encode($datosGrafico) }}"></canvas>
+                </div>
             </div>
-        </div>
+        </section>
     </div>
 
-    <!-- Alertas Activas de Stock -->
     @if($ventaPorTalla)
-    <div class="col-12 col-xl-4">
-        <div class="card border-0 shadow-sm rounded-4 h-100">
-            <div class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
-                <div class="d-flex align-items-center">
-                    <i class="fas fa-exclamation-triangle text-danger fs-5 me-2"></i>
-                    <h6 class="mb-0 fw-bold m-0">Alertas Críticas</h6>
+        <div class="col-12 col-xl-4">
+            <section class="panel h-100 d-flex flex-column">
+                <div class="panel__head">
+                    <div>
+                        <p class="panel__eyebrow">Por debajo de {{ $umbral }} u.</p>
+                        <h2 class="panel__title">Stock crítico</h2>
+                    </div>
+                    <a href="{{ route('admin.reportes.bajo-stock') }}" class="link-arrow">Ver todo</a>
                 </div>
-                <a href="{{ route('admin.reportes.bajo-stock') }}" class="btn btn-sm btn-outline-secondary rounded-pill">Revisar Total</a>
-            </div>
-            <div class="card-body p-0">
-                <div class="list-group list-group-flush rounded-bottom-4">
-                    @forelse($productosBajoStock as $prod)
-                        <div class="list-group-item d-flex justify-content-between align-items-center p-3">
-                            <div class="d-flex align-items-center">
-                                <span class="bg-danger rounded-circle p-2 me-3 d-inline-block shadow-sm"></span>
+
+                @if($productosBajoStock->isEmpty())
+                    <div class="panel__body text-center">
+                        <p class="mb-1 fw-medium">Inventario saludable</p>
+                        <p class="mb-0 small text-muted">Ninguna talla baja del umbral de {{ $umbral }} unidades.</p>
+                    </div>
+                @else
+                    <ul class="alert-list">
+                        @foreach($productosBajoStock as $prod)
+                            <li class="alert-list__row">
                                 <div>
-                                    <h6 class="mb-0 fw-bold">{{ $prod->producto->nombre ?? 'Modelo eliminado' }}</h6>
-                                    <small class="text-muted">
-                                        <i class="fas fa-ruler-combined me-1"></i>Talla {{ $prod->talla }}@if($prod->color) · {{ $prod->color }}@endif
-                                    </small>
+                                    <p class="alert-list__name">{{ $prod->producto->nombre ?? 'Modelo eliminado' }}</p>
+                                    <p class="alert-list__meta">
+                                        Talla {{ $prod->talla }}@if($prod->color) · {{ $prod->color }}@endif
+                                    </p>
                                 </div>
-                            </div>
-                            <span class="badge bg-danger rounded-pill px-3 py-2 fs-6 shadow-sm">Solo {{ $prod->stock }} u</span>
-                        </div>
-                    @empty
-                        <div class="text-center py-5">
-                            <i class="fas fa-check-circle fa-4x text-success mb-3 opacity-75"></i>
-                            <h6 class="text-muted fw-bold">Inventario Saludable</h6>
-                            <p class="small text-muted mb-0 px-4">Ningún producto de la tienda está por debajo de las {{ $umbral }} unidades requeridas.</p>
-                        </div>
-                    @endforelse
-                </div>
-            </div>
+                                <span class="status status--danger">{{ $prod->stock }} u</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </section>
         </div>
-    </div>
     @endif
 </div>
 
-<!-- Cola Prioritaria: Últimos 5 Pedidos -->
-<div class="card border-0 shadow-sm rounded-4 mb-4">
-    <div class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
-        <div class="d-flex align-items-center">
-            <i class="fas fa-motorcycle text-warning fs-5 me-2"></i>
-            <h6 class="mb-0 fw-bold m-0 text-brand">Centro de Despacho (Pedidos Recientes)</h6>
+<section class="panel">
+    <div class="panel__head">
+        <div>
+            <p class="panel__eyebrow">Últimos movimientos</p>
+            <h2 class="panel__title">Pedidos recientes</h2>
         </div>
-        <a href="{{ route('admin.pedidos.index') }}" class="btn btn-sm btn-primary rounded-pill shadow-sm px-3">Administrar Todos <i class="fas fa-arrow-right ms-1"></i></a>
+        <a href="{{ route('admin.pedidos.index') }}" class="link-arrow">Administrar todos</a>
     </div>
-    <div class="card-body p-0">
+
+    <div class="panel__body--flush">
         <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="table-light text-muted small text-uppercase">
+            <table class="table table--wide">
+                <thead>
                     <tr>
-                        <th class="ps-4 py-3">Comprobante SRI</th>
-                        <th class="py-3">Momento de Compra</th>
-                        <th class="py-3">Identidad del Cliente</th>
-                        <th class="py-3">Monto Final</th>
-                        <th class="py-3">Estado de Envío</th>
-                        <th class="text-end pe-4 py-3">Ruta de Acción</th>
+                        <th class="ps-4">Comprobante</th>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Estado</th>
+                        <th class="text-end">Total</th>
+                        <th class="text-end pe-4">Acción</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($pedidosRecientes as $pr)
-                    <tr>
-                        <td class="ps-4 fw-bold text-dark py-3">
-                            <i class="fas fa-receipt text-secondary me-2"></i>{{ $pr->numero_comprobante ?? 'N/A' }}
-                        </td>
-                        <td class="text-muted py-3">
-                            <i class="far fa-clock me-1"></i> {{ $pr->fecha_pedido->diffForHumans() }}
-                        </td>
-                        <td class="py-3">
-                            <div class="fw-bold"><i class="fas fa-user-circle text-primary me-2"></i>{{ $pr->usuario->nombre_completo ?? 'Desconocido' }}</div>
-                        </td>
-                        <td class="fw-bold text-success py-3">${{ number_format($pr->total, 2) }}</td>
-                        <td class="py-3">
-                            @if($pr->estado == 'Entregado')
-                                <span class="badge bg-success rounded-pill px-3 py-2 shadow-sm"><i class="fas fa-check me-1"></i>Entregado</span>
-                            @elseif($pr->estado == 'Confirmado')
-                                <span class="badge bg-primary rounded-pill px-3 py-2 shadow-sm"><i class="fas fa-check me-1"></i>Confirmado</span>
-                            @elseif($pr->estado == 'En confección')
-                                <span class="badge bg-info rounded-pill px-3 py-2 text-dark shadow-sm"><i class="fas fa-scissors me-1"></i>En confección</span>
-                            @elseif($pr->estado == 'Listo para entrega')
-                                <span class="badge bg-success rounded-pill px-3 py-2 shadow-sm"><i class="fas fa-box me-1"></i>Listo</span>
-                            @elseif($pr->estado == 'Cancelado')
-                                <span class="badge bg-danger rounded-pill px-3 py-2 shadow-sm"><i class="fas fa-times me-1"></i>Cancelado</span>
-                            @else
-                                <span class="badge bg-warning rounded-pill px-3 py-2 text-dark shadow-sm"><i class="fas fa-hourglass-half me-1"></i>Pendiente</span>
-                            @endif
-                        </td>
-                        <td class="text-end pe-4 py-3">
-                            <a href="{{ route('admin.pedidos.show', $pr->pedido_id) }}" class="btn btn-sm btn-outline-primary rounded-pill px-4 fw-bold">Atender</a>
-                        </td>
-                    </tr>
+                        <tr>
+                            <td class="ps-4 fw-medium">{{ $pr->numero_comprobante ?? 'Sin comprobante' }}</td>
+                            <td class="text-muted">{{ $pr->fecha_pedido->diffForHumans() }}</td>
+                            <td>{{ $pr->usuario->nombre_completo ?? 'Cliente eliminado' }}</td>
+                            <td>@include('partials.estado-pedido', ['estado' => $pr->estado])</td>
+                            <td class="text-end fw-medium">${{ number_format($pr->total, 2) }}</td>
+                            <td class="text-end pe-4">
+                                <a href="{{ route('admin.pedidos.show', $pr->pedido_id) }}" class="link-arrow">Atender</a>
+                            </td>
+                        </tr>
                     @empty
-                    <tr>
-                        <td colspan="6" class="text-center py-5 text-muted">
-                            <i class="fas fa-box-open fa-3x mb-3 opacity-25"></i>
-                            <h6>Tu lista de despachos reciente está vacía.</h6>
-                        </td>
-                    </tr>
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                Todavía no hay pedidos registrados.
+                            </td>
+                        </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
     </div>
-</div>
+</section>
 @endsection
 
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener('DOMContentLoaded', function () {
     const canvas = document.getElementById('ventasChart');
-    const labelsGrafico = JSON.parse(canvas.dataset.labels);
-    const datosGrafico = JSON.parse(canvas.dataset.values);
+    if (!canvas) return;
+
+    const labels = JSON.parse(canvas.dataset.labels);
+    const valores = JSON.parse(canvas.dataset.values);
     const ctx = canvas.getContext('2d');
-    const css = getComputedStyle(document.documentElement);
-    const brand = css.getPropertyValue('--color-primary').trim();
-    const brandRgb = css.getPropertyValue('--bs-primary-rgb').trim();
-    const surface = css.getPropertyValue('--color-surface').trim();
-    
-    // Relleno translúcido bajo la curva, derivado del color de marca
-    let gradient = ctx.createLinearGradient(0, 0, 0, 400);
-    gradient.addColorStop(0, `rgba(${brandRgb}, 0.4)`);
-    gradient.addColorStop(1, `rgba(${brandRgb}, 0)`);
-    
-    const data = {
-        labels: labelsGrafico,
-        datasets: [{
-            label: 'Ingresos Registrados ($)',
-            data: datosGrafico,
-            borderColor: brand,
-            backgroundColor: gradient,
-            borderWidth: 3,
-            pointBackgroundColor: surface,
-            pointBorderColor: brand,
-            pointBorderWidth: 3,
-            pointRadius: 5,
-            pointHoverRadius: 8,
-            fill: true,
-            tension: 0.4 // Curvas suaves
-        }]
-    };
+    const raiz = getComputedStyle(document.documentElement);
+    const token = (nombre) => raiz.getPropertyValue(nombre).trim();
+
+    const brand = token('--color-primary');
+    const brandRgb = token('--bs-primary-rgb');
+    const surface = token('--color-surface');
+    const ink = token('--color-text');
+    const muted = token('--color-text-muted');
+    const grid = token('--color-border');
+    const font = token('--font-sans') || 'sans-serif';
+
+    const gradiente = ctx.createLinearGradient(0, 0, 0, 280);
+    gradiente.addColorStop(0, `rgba(${brandRgb}, 0.28)`);
+    gradiente.addColorStop(1, `rgba(${brandRgb}, 0)`);
 
     new Chart(ctx, {
         type: 'line',
-        data: data,
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Ingresos',
+                data: valores,
+                borderColor: brand,
+                backgroundColor: gradiente,
+                borderWidth: 2,
+                pointBackgroundColor: surface,
+                pointBorderColor: brand,
+                pointBorderWidth: 2,
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                fill: true,
+                tension: 0.35
+            }]
+        },
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: {
+                // El último mes queda en el borde: sin este respiro su etiqueta
+                // se recorta contra el canvas.
+                padding: { right: 12, left: 2, top: 6 }
+            },
             plugins: {
-                legend: {
-                    display: false // Oculta la caja de leyenda para más minimalismo
-                },
+                legend: { display: false },
                 tooltip: {
-                    backgroundColor: 'rgba(0, 46, 93, 0.9)', // Azul profundo para el hover
-                    titleFont: { size: 13, family: "'Poppins', sans-serif" },
-                    bodyFont: { size: 15, weight: 'bold', family: "'Poppins', sans-serif" },
+                    backgroundColor: ink,
+                    titleColor: surface,
+                    bodyColor: surface,
+                    titleFont: { size: 12, family: font, weight: 'normal' },
+                    bodyFont: { size: 14, weight: '600', family: font },
                     padding: 12,
-                    cornerRadius: 8,
+                    cornerRadius: 6,
                     displayColors: false,
                     callbacks: {
-                        label: function(context) {
-                            return 'Ingreso Bruto: $' + context.parsed.y.toFixed(2);
-                        }
+                        label: (contexto) => '$' + contexto.parsed.y.toFixed(2)
                     }
                 }
             },
             scales: {
                 y: {
                     beginAtZero: true,
-                    grid: {
-                        color: 'rgba(0, 0, 0, 0.05)',
-                        drawBorder: false
-                    },
+                    border: { display: false },
+                    grid: { color: grid, drawTicks: false },
                     ticks: {
-                        font: { family: "'Poppins', sans-serif" },
-                        callback: function(value) {
-                            return '$' + value;
-                        }
+                        color: muted,
+                        font: { family: font, size: 11 },
+                        callback: (valor) => '$' + valor
                     }
                 },
                 x: {
-                    grid: {
-                        display: false,
-                        drawBorder: false
-                    },
+                    border: { display: false },
+                    grid: { display: false },
                     ticks: {
-                        font: { family: "'Poppins', sans-serif", weight: 'bold' }
+                        color: muted,
+                        font: { family: font, size: 11 }
                     }
                 }
             }

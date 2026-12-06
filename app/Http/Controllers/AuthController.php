@@ -48,7 +48,11 @@ class AuthController extends Controller
 
         RateLimiter::hit($clave, 60);
 
-        return back()->with('error', 'Usuario o contraseña incorrectos.')->withInput();
+        // El aviso va al formulario, no a la banda superior de la página: en el
+        // acceso la distancia entre el error y los campos importa.
+        return back()
+            ->withErrors(['nombre_usuario' => 'Usuario o contraseña incorrectos.'])
+            ->withInput();
     }
 
     public function showRegister()

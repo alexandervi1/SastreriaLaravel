@@ -1,77 +1,92 @@
 @extends('layouts.admin')
 
-@section('title', 'Inventario por Categoría')
+@section('title', 'Inventario por categoría')
 
 @section('actions')
-<button onclick="window.print()" class="btn btn-outline-secondary fw-bold rounded-pill px-4">
-    <i class="fas fa-print me-2"></i> Imprimir Reporte
+<button type="button" onclick="window.print()" class="btn btn-outline-secondary">
+    <i class="fas fa-print me-2" aria-hidden="true"></i> Imprimir reporte
 </button>
 @endsection
 
 @section('content')
-<div class="row g-4 mb-4">
-    <div class="col-md-5">
-        <div class="card border-0 shadow-sm rounded-4 h-100">
-            <div class="card-header bg-white py-3 border-bottom d-flex align-items-center">
-                <i class="fas fa-tags text-primary fs-5 me-2"></i>
-                <h6 class="mb-0 fw-bold m-0">Distribución de Productos</h6>
+
+<div class="row g-4">
+    <div class="col-12 col-lg-5">
+        <section class="panel h-100">
+            <div class="panel__head">
+                <div>
+                    <p class="panel__eyebrow">Catálogo</p>
+                    <h2 class="panel__title">Modelos por categoría</h2>
+                </div>
             </div>
-            <div class="card-body p-0">
-                <ul class="list-group list-group-flush rounded-bottom-4 mt-2">
-                    @forelse($categorias as $categoria)
-                        <li class="list-group-item d-flex justify-content-between align-items-center py-3">
-                            <span class="fw-bold text-dark"><i class="fas fa-folder text-warning me-2"></i> {{ $categoria->nombre }}</span>
-                            <span class="badge bg-primary rounded-pill fs-6">{{ $categoria->productos_count }} ítems</span>
-                        </li>
-                    @empty
-                        <li class="list-group-item text-center py-4 text-muted">No se han registrado categorías.</li>
-                    @endforelse
-                </ul>
+
+            <div class="panel__body--flush">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Categoría</th>
+                                <th class="text-end pe-4">Modelos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($categorias as $categoria)
+                                <tr>
+                                    <td class="ps-4 fw-medium">{{ $categoria->nombre }}</td>
+                                    <td class="text-end pe-4">{{ $categoria->productos_count }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="2" class="text-center py-5 text-muted">No hay categorías registradas.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </div>
-        </div>
+        </section>
     </div>
 
-    <div class="col-md-7">
-        <div class="card border-0 shadow-sm rounded-4 h-100">
-            <div class="card-header bg-white py-3 border-bottom d-flex align-items-center">
-                <i class="fas fa-cubes text-info fs-5 me-2"></i>
-                <h6 class="mb-0 fw-bold m-0">Volumen Físico Estimado (Unidades de Venta)</h6>
+    <div class="col-12 col-lg-7">
+        <section class="panel h-100">
+            <div class="panel__head">
+                <div>
+                    <p class="panel__eyebrow">Unidades de venta</p>
+                    <h2 class="panel__title">Volumen por categoría</h2>
+                </div>
             </div>
-            <div class="card-body">
-                <div class="mt-2">
+
+            <div class="panel__body">
+                @php
+                    // El máximo se calcula una sola vez: fija la escala de todas las barras.
+                    $max = $stockCategorias->max('total_stock');
+                @endphp
+
+                @forelse($stockCategorias as $item)
                     @php
-                        // Determinar el max para los porcentajes de la barra una sola vez (fuera del bucle)
-                        $max = $stockCategorias->max('total_stock');
+                        $pct = $max > 0 ? round(($item->total_stock / $max) * 100, 2) : 0;
                     @endphp
-                    @forelse($stockCategorias as $index => $item)
-                        @php
-                            // Colores rotativos simples para barras
-                            $colores = ['bg-primary', 'bg-success', 'bg-info', 'bg-warning', 'bg-danger'];
-                            $color = $colores[$index % count($colores)];
-                            
-                            $pct = $max > 0 ? round(($item->total_stock / $max) * 100, 2) : 0;
-                        @endphp
-                        
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class="fw-bold">{{ $item->nombre }}</span>
-                                <span class="fw-bold text-muted">{{ number_format($item->total_stock, 0) }} u.</span>
-                            </div>
-                            <div class="progress" style="height: 12px; border-radius: 10px;">
-                                <div class="progress-bar {{ $color }} progress-bar-striped progress-bar-animated" role="progressbar" style="width: {{ $pct }}%;" aria-valuenow="{{ $pct }}" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
+
+                    <div class="bar">
+                        <div class="bar__head">
+                            <span class="bar__name">{{ $item->nombre }}</span>
+                            <span class="bar__value">{{ number_format($item->total_stock, 0) }} u.</span>
                         </div>
-                    @empty
-                        <div class="text-center py-4 text-muted">No hay datos de inventario.</div>
-                    @endforelse
-                </div>
-                
-                <div class="alert alert-light mt-4 mb-0 border rounded-3 text-muted small">
-                    <i class="fas fa-info-circle me-1 text-primary"></i> 
-                    El reporte suma el stock de todos los productos y los convierte a su respectiva <strong>Unidad de Venta</strong> usando el factor de conversión predefinido, agrupando los resultados por categoría.
-                </div>
+                        <div class="bar__track" role="img"
+                             aria-label="{{ $item->nombre }}: {{ number_format($item->total_stock, 0) }} unidades">
+                            <div class="bar__fill" style="width: {{ $pct }}%;"></div>
+                        </div>
+                    </div>
+                @empty
+                    <p class="text-muted mb-0">No hay datos de inventario.</p>
+                @endforelse
+
+                <p class="panel__note">
+                    El reporte suma el stock de cada producto y lo convierte a su unidad de venta
+                    con el factor de conversión configurado.
+                </p>
             </div>
-        </div>
+        </section>
     </div>
 </div>
 @endsection
