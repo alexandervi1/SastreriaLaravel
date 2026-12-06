@@ -16,7 +16,6 @@
 
 <div class="section-head">
     <div>
-        <span class="eyebrow">Agenda</span>
         <h1 class="section-head__title">Reservar cita</h1>
         <p class="section-head__lead">
             Elige el día y el horario que te acomode. La cita queda como solicitada hasta que el taller la confirme.

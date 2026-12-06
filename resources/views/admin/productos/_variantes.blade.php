@@ -4,14 +4,14 @@
 @if($ventaPorTalla && isset($producto))
 <div class="card border-0 shadow-sm rounded-4 max-w-4xl mx-auto mt-4">
     <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
-        <h5 class="mb-0 fw-bold"><i class="fas fa-ruler-combined text-primary me-2"></i> Tallas y colores</h5>
+        <h2 class="h5 mb-0 fw-bold"><i class="fas fa-ruler-combined text-primary me-2"></i> Tallas y colores</h2>
         <span class="badge bg-light text-muted fw-normal">{{ $variantes->count() }} {{ \Illuminate\Support\Str::plural('variante', $variantes->count()) }}</span>
     </div>
     <div class="card-body p-4">
         @if($variantes->isEmpty())
             <p class="text-muted mb-4">Este modelo todavía no tiene tallas. Agrega la primera abajo.</p>
         @else
-            <div class="table-responsive mb-4">
+            <div class="table-responsive mb-4" tabindex="0">
                 <table class="table align-middle mb-0">
                     <thead class="table-light">
                         <tr>
@@ -92,7 +92,7 @@
             </div>
         @endif
 
-        <h6 class="fw-bold border-bottom pb-2 mb-3 text-primary"><i class="fas fa-plus me-2"></i> Agregar talla</h6>
+        <h3 class="h6 fw-bold border-bottom pb-2 mb-3 text-primary"><i class="fas fa-plus me-2"></i> Agregar talla</h3>
         <form action="{{ route('admin.productos.variantes.store', $producto->producto_id) }}" method="POST" class="row g-3 align-items-end">
             @csrf
             <div class="col-md-2">

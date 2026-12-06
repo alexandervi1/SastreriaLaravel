@@ -38,7 +38,7 @@
         </div>
 
         <div class="panel__body--flush">
-            <div class="table-responsive">
+            <div class="table-responsive" tabindex="0">
                 <table class="table table--wide">
                     <thead>
                         <tr>

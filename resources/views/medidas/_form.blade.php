@@ -103,7 +103,7 @@
 
     <p class="form-text mt-3 mb-0">
         Las medidas mínimas dependen del patrón y de la prenda. El perfil se valida al encargar.
-        <a href="{{ route('ayuda') }}#tomar-medidas">Cómo tomar tus medidas</a>.
+        <a href="{{ route('ayuda') }}#tomar-medidas" class="text-decoration-underline">Cómo tomar tus medidas</a>.
     </p>
 </div>
 

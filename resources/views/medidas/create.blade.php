@@ -5,7 +5,6 @@
 @section('content')
 <div class="section-head">
     <div>
-        <span class="eyebrow">Perfiles</span>
         <h1 class="section-head__title">Nuevo perfil de medidas</h1>
         <p class="section-head__lead">
             Con cinta métrica y sin ropa gruesa. Si dudas en algún punto, deja el campo vacío: lo tomamos en la cita.

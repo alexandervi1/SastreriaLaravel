@@ -11,7 +11,7 @@
 @section('content')
 <div class="card border-0 shadow-sm rounded-4 max-w-4xl mx-auto">
     <div class="card-header bg-white py-3 border-bottom">
-        <h5 class="mb-0 fw-bold"><i class="fas fa-scroll text-primary me-2"></i> {{ isset($tela) ? 'Modificar tela' : 'Registrar tela' }}</h5>
+        <h2 class="h5 mb-0 fw-bold"><i class="fas fa-scroll text-primary me-2"></i> {{ isset($tela) ? 'Modificar tela' : 'Registrar tela' }}</h2>
     </div>
     <div class="card-body p-4 p-md-5">
         <form action="{{ isset($tela) ? route('admin.telas.update', $tela->tela_id) : route('admin.telas.store') }}" method="POST" enctype="multipart/form-data">

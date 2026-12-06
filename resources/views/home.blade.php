@@ -30,11 +30,6 @@
 
 <section class="hero">
     <div class="hero__copy">
-        <div class="d-flex align-items-center gap-2">
-            <img src="{{ asset('img/negocio/colibri-icono-oro.svg') }}" alt="" class="hero-bird" aria-hidden="true">
-            <span class="eyebrow">Sastrería de gala · Riobamba</span>
-        </div>
-
         <h1 class="hero__title">Tu noche, <em>a medida.</em></h1>
 
         <p class="hero__lead">
@@ -63,7 +58,6 @@
     <section class="mb-5 pb-4">
         <div class="section-head">
             <div>
-                <span class="eyebrow">Selección del taller</span>
                 <h2 class="section-head__title">Piezas destacadas</h2>
             </div>
             <a href="{{ route('catalogo') }}" class="link-arrow">
@@ -84,7 +78,6 @@
 <section class="mb-5 pb-4" id="catalogo">
     <div class="section-head">
         <div>
-            <span class="eyebrow">Catálogo</span>
             <h2 class="section-head__title">
                 @if(request()->filled('buscar'))
                     Resultados para «{{ request('buscar') }}»
@@ -128,7 +121,6 @@
             </div>
         @empty
             <div class="col-12 text-center py-5">
-                <p class="eyebrow mb-2">Sin resultados</p>
                 <p class="text-muted mb-3">No encontramos modelos con ese filtro.</p>
                 <a href="{{ route('home') }}#catalogo" class="btn btn-outline-gold">Quitar filtros</a>
             </div>
@@ -139,7 +131,6 @@
 <section class="mb-5 pb-4" id="telas">
     <div class="section-head">
         <div>
-            <span class="eyebrow">Materia prima</span>
             <h2 class="section-head__title">Telas</h2>
             <p class="section-head__lead">Lanas frías, mezclas y lino. El recargo de cada tela se suma a la hechura en la ficha.</p>
         </div>
@@ -168,7 +159,6 @@
 <section class="mb-5 pb-4" id="a-medida">
     <div class="section-head">
         <div>
-            <span class="eyebrow">El proceso</span>
             <h2 class="section-head__title">Así funciona tu prenda a medida</h2>
         </div>
     </div>
@@ -191,7 +181,6 @@
 
 <section class="closing-band">
     <div>
-        <span class="eyebrow">Visítanos</span>
         <h2 class="closing-band__title">Te esperamos en el taller</h2>
         <ul class="closing-band__list">
             <li><i class="fas fa-location-dot" aria-hidden="true"></i>{{ $negocio['direccion'] ?: 'Dirección pendiente de configurar' }}</li>

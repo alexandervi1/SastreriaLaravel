@@ -8,7 +8,6 @@
 <div class="auth">
 
     <header class="auth__head">
-        <span class="eyebrow">Acceso de clientes</span>
         <h1 class="auth__title">Iniciar sesión</h1>
         <p class="auth__lead">Tus pedidos, tus medidas y tus citas con el taller, en un solo lugar.</p>
     </header>

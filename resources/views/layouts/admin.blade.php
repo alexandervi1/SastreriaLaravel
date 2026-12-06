@@ -10,7 +10,7 @@
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ filemtime(public_path('css/style.css')) }}">
     <!-- DataTables CSS -->
     <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     @stack('styles')
@@ -22,12 +22,12 @@
     <!-- Alertas de Seguridad Globales -->
     @if(auth()->check())
         @if(auth()->user()->password_changed_at === null)
-            <div class="alert alert-danger rounded-0 border-0 m-0 text-center shadow-sm" style="z-index: 1050; position: relative;" role="alert">
+            <div class="alert alert-danger rounded-0 border-0 m-0 text-center shadow-sm" style="z-index: 1020; position: relative;" role="alert">
                 <i class="fas fa-exclamation-triangle fa-fade fa-lg me-2"></i>
                 <strong>¡ALERTA CRÍTICA DE SEGURIDAD!</strong> Esta cuenta conserva su contraseña inicial. Cualquiera que conozca el sistema podría vulnerar su tienda. <a href="{{ route('admin.configuracion.edit') }}#seguridad" class="alert-link text-decoration-underline">Cambie su contraseña inmediatamente aquí</a>.
             </div>
         @elseif(auth()->user()->passwordVencida())
-            <div class="alert alert-warning rounded-0 border-0 m-0 text-center shadow-sm text-dark" style="z-index: 1050; position: relative;" role="alert">
+            <div class="alert alert-warning rounded-0 border-0 m-0 text-center shadow-sm text-dark" style="z-index: 1020; position: relative;" role="alert">
                 <i class="fas fa-history fa-lg me-2"></i>
                 <strong>Aviso de Seguridad:</strong> Su contraseña actual tiene {{ $passwordRotationDays }} días o más de antigüedad. Por políticas de seguridad, <a href="{{ route('admin.configuracion.edit') }}#seguridad" class="alert-link text-dark text-decoration-underline">le sugerimos actualizarla aquí</a>.
             </div>
@@ -37,10 +37,10 @@
     <div class="container-fluid">
         <div class="row">
             <!-- Sidebar Offcanvas para móviles y columna en PC -->
-            <div class="sidebar bg-white offcanvas-lg offcanvas-start vh-100 col-lg-2 p-0" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel">
+            <nav class="sidebar bg-white offcanvas-lg offcanvas-start vh-100 col-lg-2 p-0" tabindex="-1" id="sidebarMenu" aria-label="Menú del panel">
                 <div class="offcanvas-header border-bottom d-lg-none">
                     <h5 class="offcanvas-title fw-bold" id="sidebarMenuLabel"><i class="fas fa-bars me-2 text-primary"></i> Menú</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Cerrar menú"></button>
                 </div>
                 <div class="offcanvas-body d-lg-flex flex-column p-0 pt-lg-3 overflow-y-auto">
                     <ul class="nav flex-column gap-1 px-3 w-100">
@@ -142,7 +142,7 @@
                         </li>
                     </ul>
                 </div>
-            </div>
+            </nav>
 
             <!-- Main Content -->
             <main class="col-lg-10 px-md-4 py-4">
@@ -154,14 +154,14 @@
                 @if(session('success'))
                     <div class="alert alert-success alert-dismissible fade show" role="alert">
                         <i class="fas fa-check-circle me-2"></i>{{ session('success') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
                     </div>
                 @endif
                 
                 @if(session('error'))
                     <div class="alert alert-danger alert-dismissible fade show" role="alert">
                         <i class="fas fa-exclamation-circle me-2"></i>{{ session('error') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
                     </div>
                 @endif
                 
@@ -183,6 +183,22 @@
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggler = document.querySelector('.admin-topbar .navbar-toggler');
+            const sidebar = document.getElementById('sidebarMenu');
+
+            if (!toggler || !sidebar) return;
+
+            sidebar.addEventListener('show.bs.offcanvas', function () {
+                toggler.setAttribute('aria-expanded', 'true');
+            });
+
+            sidebar.addEventListener('hide.bs.offcanvas', function () {
+                toggler.setAttribute('aria-expanded', 'false');
+            });
+        });
+    </script>
     <!-- DataTables JS -->
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>

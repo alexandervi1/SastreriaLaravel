@@ -11,18 +11,18 @@
 @section('content')
 <div class="card border-0 shadow-sm rounded-4">
     <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
-        <h5 class="mb-0 fw-bold"><i class="fas fa-scroll text-primary me-2"></i> Catálogo de telas</h5>
+        <h2 class="h5 mb-0 fw-bold"><i class="fas fa-scroll text-primary me-2"></i> Catálogo de telas</h2>
         <span class="badge bg-light text-muted fw-normal">{{ $telas->count() }} {{ \Illuminate\Support\Str::plural('registro', $telas->count()) }}</span>
     </div>
     <div class="card-body p-0">
         @if($telas->isEmpty())
             <div class="text-center py-5">
                 <i class="fas fa-scroll fa-4x text-muted mb-3 opacity-50"></i>
-                <h5 class="text-muted">No hay telas registradas.</h5>
+                <p class="h5 text-muted mb-0">No hay telas registradas.</p>
                 <p class="text-muted">Agrega la primera para habilitar la confección a medida.</p>
             </div>
         @else
-            <div class="table-responsive">
+            <div class="table-responsive" tabindex="0">
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
                         <tr>

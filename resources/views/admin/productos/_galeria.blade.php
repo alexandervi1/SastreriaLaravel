@@ -1,7 +1,7 @@
 @if(isset($producto))
     <div class="card border-0 shadow-sm rounded-4 max-w-4xl mx-auto mt-4">
         <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
-            <h5 class="mb-0 fw-bold"><i class="fas fa-images text-primary me-2"></i> Galería</h5>
+            <h2 class="h5 mb-0 fw-bold"><i class="fas fa-images text-primary me-2"></i> Galería</h2>
             <span class="badge bg-light text-muted fw-normal">{{ $imagenes->count() }} / 8</span>
         </div>
         <div class="card-body p-4">

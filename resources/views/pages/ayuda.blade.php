@@ -5,13 +5,12 @@
 @section('content')
 <div class="row justify-content-center">
     <div class="col-lg-9">
-        <p class="eyebrow mb-2">Antes del encargo</p>
         <h1 class="display-6 fw-bold mb-2">Guía de medidas por patrón</h1>
         <p class="lead text-muted mb-5">Cada prenda se corta con tu patrón. Estas son las medidas que necesitamos y cómo tomarlas.</p>
 
         <section class="mb-5" id="minimas">
             <h2 class="h4 fw-bold mb-3">Mínimos para confeccionar</h2>
-            <div class="table-responsive bg-white rounded-4 shadow-sm">
+            <div class="table-responsive bg-white rounded-4 shadow-sm" tabindex="0">
                 <table class="table mb-0 align-middle">
                     <thead class="table-light">
                         <tr><th class="ps-4">Patrón</th><th class="pe-4">Medidas mínimas</th></tr>
@@ -99,7 +98,7 @@
             </div>
 
             <p class="small text-muted mt-3">
-                También puedes <a href="{{ route('citas.create', ['tipo' => 'medidas']) }}">agendar una toma de medidas</a>
+                También puedes <a href="{{ route('citas.create', ['tipo' => 'medidas']) }}" class="text-decoration-underline">agendar una toma de medidas</a>
                 en el taller o a domicilio dentro de la zona de visitas.
             </p>
         </section>

@@ -5,7 +5,6 @@
 @section('content')
 <div class="section-head">
     <div>
-        <span class="eyebrow">Historial</span>
         <h1 class="section-head__title">Mis pedidos</h1>
         @if($pedidos->isNotEmpty())
             <p class="section-head__lead">El estado avanza cuando el taller confirma, cose y entrega. Te avisamos por WhatsApp.</p>
@@ -21,7 +20,6 @@
 
 @if($pedidos->isEmpty())
     <div class="empty-state">
-        <span class="eyebrow">Sin pedidos</span>
         <h2 class="empty-state__title">Todavía no encargaste nada</h2>
         <p class="mb-4">Cuando confirmes tu primera pieza aparecerá aquí, con su estado de confección y su recibo.</p>
         <a href="{{ route('catalogo') }}" class="btn btn-primary btn-lg px-4">Ver el catálogo</a>

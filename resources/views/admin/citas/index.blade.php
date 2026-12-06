@@ -11,16 +11,16 @@
 @section('content')
 <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
     <div class="btn-group">
-        <a href="{{ route('admin.citas.index', ['dia' => $dia->copy()->subDay()->toDateString(), 'vista' => $vista, 'estado' => $estado]) }}" class="btn btn-outline-secondary"><i class="fas fa-chevron-left"></i></a>
+        <a href="{{ route('admin.citas.index', ['dia' => $dia->copy()->subDay()->toDateString(), 'vista' => $vista, 'estado' => $estado]) }}" class="btn btn-outline-secondary" aria-label="Día anterior"><i class="fas fa-chevron-left" aria-hidden="true"></i></a>
         <a href="{{ route('admin.citas.index', ['vista' => $vista, 'estado' => $estado]) }}" class="btn btn-outline-secondary">Hoy</a>
-        <a href="{{ route('admin.citas.index', ['dia' => $dia->copy()->addDay()->toDateString(), 'vista' => $vista, 'estado' => $estado]) }}" class="btn btn-outline-secondary"><i class="fas fa-chevron-right"></i></a>
+        <a href="{{ route('admin.citas.index', ['dia' => $dia->copy()->addDay()->toDateString(), 'vista' => $vista, 'estado' => $estado]) }}" class="btn btn-outline-secondary" aria-label="Día siguiente"><i class="fas fa-chevron-right" aria-hidden="true"></i></a>
     </div>
     <div class="d-flex gap-2">
         <a href="{{ route('admin.citas.index', ['dia' => $dia->toDateString(), 'vista' => 'dia', 'estado' => $estado]) }}" class="btn btn-sm {{ $vista === 'dia' ? 'btn-primary' : 'btn-outline-primary' }}">Día</a>
         <a href="{{ route('admin.citas.index', ['dia' => $dia->toDateString(), 'vista' => 'semana', 'estado' => $estado]) }}" class="btn btn-sm {{ $vista === 'semana' ? 'btn-primary' : 'btn-outline-primary' }}">Semana</a>
         <form method="GET" action="{{ route('admin.citas.index') }}" class="d-flex gap-2">
             <input type="hidden" name="vista" value="{{ $vista }}">
-            <select name="estado" class="form-select form-select-sm" onchange="this.form.submit()">
+            <select name="estado" class="form-select form-select-sm" aria-label="Filtrar por estado" onchange="this.form.submit()">
                 <option value="">Todos los estados</option>
                 @foreach(\App\Models\Cita::ESTADOS as $e)
                     <option value="{{ $e }}" {{ $estado === $e ? 'selected' : '' }}>{{ $e }}</option>
@@ -34,9 +34,9 @@
     <div class="col-lg-8">
         <div class="card border-0 shadow-sm rounded-4">
             <div class="card-header bg-white py-3 border-bottom">
-                <h6 class="mb-0 fw-bold">
+                <h2 class="h6 mb-0 fw-bold">
                     {{ $vista === 'semana' ? 'Semana del ' . $desde->format('d/m/Y') : $dia->translatedFormat('l d/m/Y') }}
-                </h6>
+                </h2>
             </div>
             <div class="card-body p-0">
                 @forelse($citas as $fecha => $delDia)
@@ -105,7 +105,7 @@
     <div class="col-lg-4">
         <div class="card border-0 shadow-sm rounded-4 mb-4">
             <div class="card-header bg-white py-3 border-bottom">
-                <h6 class="mb-0 fw-bold"><i class="fas fa-ban text-danger me-2"></i> Bloqueos</h6>
+                <h2 class="h6 mb-0 fw-bold"><i class="fas fa-ban text-danger me-2"></i> Bloqueos</h2>
             </div>
             <div class="card-body">
                 @forelse($bloqueos as $bloqueo)
@@ -114,7 +114,7 @@
                             <strong>{{ $bloqueo->motivo }}</strong><br>
                             {{ $bloqueo->inicio->format('d/m/Y H:i') }} – {{ $bloqueo->fin->format('d/m/Y H:i') }}
                         </div>
-                        <form method="POST" action="{{ route('admin.citas.bloqueos.destroy', $bloqueo->bloqueo_id) }}">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash-alt"></i></button></form>
+                        <form method="POST" action="{{ route('admin.citas.bloqueos.destroy', $bloqueo->bloqueo_id) }}">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger" aria-label="Eliminar bloqueo"><i class="fas fa-trash-alt" aria-hidden="true"></i></button></form>
                     </div>
                 @empty
                     <p class="small text-muted mb-3">Sin bloqueos en el periodo.</p>
@@ -122,16 +122,16 @@
 
                 <form method="POST" action="{{ route('admin.citas.bloqueos.store') }}" class="row g-2 mt-2">
                     @csrf
-                    <div class="col-6"><label class="form-label small fw-bold">Inicio</label><input type="datetime-local" name="inicio" class="form-control form-control-sm" required></div>
-                    <div class="col-6"><label class="form-label small fw-bold">Fin</label><input type="datetime-local" name="fin" class="form-control form-control-sm" required></div>
-                    <div class="col-12"><label class="form-label small fw-bold">Motivo</label><input type="text" name="motivo" class="form-control form-control-sm" maxlength="120" required placeholder="Feriado, vacaciones…"></div>
+                    <div class="col-6"><label class="form-label small fw-bold" for="bloqueo_inicio">Inicio</label><input type="datetime-local" id="bloqueo_inicio" name="inicio" class="form-control form-control-sm" required></div>
+                    <div class="col-6"><label class="form-label small fw-bold" for="bloqueo_fin">Fin</label><input type="datetime-local" id="bloqueo_fin" name="fin" class="form-control form-control-sm" required></div>
+                    <div class="col-12"><label class="form-label small fw-bold" for="bloqueo_motivo">Motivo</label><input type="text" id="bloqueo_motivo" name="motivo" class="form-control form-control-sm" maxlength="120" required placeholder="Feriado, vacaciones…"></div>
                     <div class="col-12"><button class="btn btn-outline-danger w-100 btn-sm">Agregar bloqueo</button></div>
                 </form>
             </div>
         </div>
 
         <div class="card border-0 shadow-sm rounded-4">
-            <div class="card-header bg-white py-3 border-bottom"><h6 class="mb-0 fw-bold">Resumen</h6></div>
+            <div class="card-header bg-white py-3 border-bottom"><h2 class="h6 mb-0 fw-bold">Resumen</h2></div>
             <div class="card-body">
                 @foreach(\App\Models\Cita::ESTADOS as $e)
                     <div class="d-flex justify-content-between small mb-1">

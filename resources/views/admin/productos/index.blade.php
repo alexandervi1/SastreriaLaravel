@@ -11,11 +11,11 @@
 @section('content')
 <div class="card border-0 shadow-sm rounded-4">
     <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
-        <h5 class="mb-0 fw-bold"><i class="fas fa-shirt text-primary me-2"></i> Catálogo de Productos</h5>
+        <h2 class="mb-0 fw-bold h5"><i class="fas fa-shirt text-primary me-2"></i> Catálogo de Productos</h2>
         <span class="badge bg-light text-muted fw-normal">{{ $productos->count() }} {{ \Illuminate\Support\Str::plural('registro', $productos->count()) }}</span>
     </div>
     <div class="card-body p-4">
-        <div class="table-responsive">
+        <div class="table-responsive" tabindex="0">
             <table class="table table-hover align-middle mb-0 datatable">
                 <thead class="table-light">
                     <tr>
@@ -36,7 +36,7 @@
                                 <div class="d-flex align-items-center">
                                     <img src="{{ asset($producto->imagen_url ?? 'img/placeholder.svg') }}" class="rounded-3 me-3 object-fit-cover shadow-sm border" style="width: 50px; height: 50px;" alt="{{ $producto->nombre }}">
                                     <div>
-                                        <h6 class="mb-0 fw-bold">{{ $producto->nombre }}</h6>
+                                        <h3 class="mb-0 fw-bold h6">{{ $producto->nombre }}</h3>
                                         <div class="small text-muted text-truncate product-desc">{{ $producto->descripcion }}</div>
                                     </div>
                                 </div>
@@ -78,7 +78,7 @@
                         <tr>
                             <td colspan="{{ $ventaPorTalla ? 6 : 4 }}" class="text-center py-5">
                                 <i class="fas fa-shirt fa-3x text-muted mb-3 opacity-50"></i>
-                                <h5 class="text-muted">No se han encontrado productos.</h5>
+                                <p class="h5 text-muted mb-0">No se han encontrado productos.</p>
                             </td>
                         </tr>
                     @endforelse

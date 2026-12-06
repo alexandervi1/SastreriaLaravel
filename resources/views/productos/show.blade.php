@@ -262,7 +262,6 @@
 
 <section class="closing-band mt-5">
     <div>
-        <span class="eyebrow">Antes de encargar</span>
         <h2 class="closing-band__title">¿Dudas con la tela o el corte?</h2>
         <ul class="closing-band__list">
             <li><i class="fas fa-ruler-combined" aria-hidden="true"></i>Toma de medidas en el taller o a domicilio</li>

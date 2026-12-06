@@ -8,7 +8,6 @@
 <div class="auth auth--wide">
 
     <header class="auth__head">
-        <span class="eyebrow">Nuevo cliente</span>
         <h1 class="auth__title">Crear cuenta</h1>
         <p class="auth__lead">Guardamos tus medidas, tus citas y el historial de cada prenda.</p>
     </header>

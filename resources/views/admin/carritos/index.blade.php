@@ -5,7 +5,7 @@
 @section('content')
 <div class="card border-0 shadow-sm rounded-4">
     <div class="card-header bg-white py-3 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <h5 class="mb-0 fw-bold"><i class="fas fa-cart-shopping text-primary me-2"></i> Carritos Activos</h5>
+        <h2 class="h5 mb-0 fw-bold"><i class="fas fa-cart-shopping text-primary me-2"></i> Carritos Activos</h2>
         <div class="d-flex flex-wrap align-items-center gap-2">
             <span class="badge bg-light text-muted fw-normal">{{ $carritos->count() }} {{ \Illuminate\Support\Str::plural('registro', $carritos->count()) }}</span>
             <span class="badge bg-info rounded-pill px-3">Valor estimado: ${{ number_format($valorTotal, 2) }}</span>
@@ -13,7 +13,7 @@
     </div>
 
     <div class="card-body p-4">
-        <div class="table-responsive">
+        <div class="table-responsive" tabindex="0">
             <table class="table table-hover align-middle mb-0 datatable">
                 <thead class="table-light">
                     <tr>
@@ -49,7 +49,7 @@
                         <tr>
                             <td colspan="6" class="text-center py-5">
                                 <i class="fas fa-cart-shopping fa-3x text-muted mb-3 opacity-50"></i>
-                                <h5 class="text-muted">No hay carritos activos en este momento.</h5>
+                                <p class="h5 text-muted mb-0">No hay carritos activos en este momento.</p>
                             </td>
                         </tr>
                     @endforelse

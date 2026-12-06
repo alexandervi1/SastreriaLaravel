@@ -5,7 +5,6 @@
 @section('content')
 <div class="section-head">
     <div>
-        <span class="eyebrow">Perfiles</span>
         <h1 class="section-head__title">Editar «{{ $medida->nombre }}»</h1>
         <p class="section-head__lead">
             Cambia solo lo que haga falta. Los pedidos ya confirmados conservan las medidas con las que se cosieron.

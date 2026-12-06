@@ -367,6 +367,25 @@ hr {
     transform: translateY(-1px);
 }
 
+/* Bootstrap deja el verde en #198754, que no alcanza 4.5:1 con texto claro.
+   El token de éxito es más oscuro y mantiene el mismo significado. */
+.btn-success {
+    --bs-btn-bg: var(--color-success);
+    --bs-btn-border-color: var(--color-success);
+    --bs-btn-hover-bg: var(--color-success-text);
+    --bs-btn-hover-border-color: var(--color-success-text);
+    --bs-btn-active-bg: var(--color-success-text);
+    --bs-btn-active-border-color: var(--color-success-text);
+    --bs-btn-disabled-bg: var(--green-600);
+    --bs-btn-disabled-border-color: var(--green-600);
+    --bs-btn-focus-shadow-rgb: 20, 108, 67;
+    color: var(--white);
+}
+
+.btn-success:hover {
+    box-shadow: var(--shadow-sm);
+}
+
 .btn-outline-primary {
     --bs-btn-color: var(--color-primary);
     --bs-btn-border-color: var(--color-primary);
@@ -384,6 +403,16 @@ hr {
     --bs-btn-hover-border-color: var(--color-text-muted);
     --bs-btn-active-bg: var(--ink-700);
     --bs-btn-active-border-color: var(--ink-700);
+}
+
+.btn-outline-danger {
+    --bs-btn-color: var(--color-danger);
+    --bs-btn-border-color: var(--color-danger);
+    --bs-btn-hover-bg: var(--color-danger);
+    --bs-btn-hover-border-color: var(--color-danger);
+    --bs-btn-active-bg: var(--color-danger-text);
+    --bs-btn-active-border-color: var(--color-danger-text);
+    --bs-btn-focus-shadow-rgb: 176, 42, 55;
 }
 
 .btn-brand-soft {
@@ -831,10 +860,11 @@ div.dataTables_wrapper .page-item.disabled .page-link {
     padding: 0;
 }
 
-/* El offcanvas del panel no debe recortar los dropdowns */
+/* El offcanvas del panel no debe recortar los dropdowns y debe quedar por
+   encima del backdrop (1040) y de la alerta de seguridad (1020). */
 #sidebarMenu {
     overflow: visible;
-    z-index: 1000;
+    z-index: 1045;
 }
 
 .navbar.sticky-top {
@@ -1353,6 +1383,7 @@ body.tienda .rule-gold::before {
 .link-arrow {
     display: inline-flex;
     align-items: center;
+    min-height: 24px;
     gap: 0.45rem;
     font-size: 0.82rem;
     font-weight: 500;
@@ -1453,6 +1484,12 @@ a:hover .link-arrow i {
     line-height: 1.25;
     margin: 0;
     color: var(--color-text);
+}
+
+.piece-card__title a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
 }
 
 .piece-card__meta {
@@ -2065,14 +2102,13 @@ body.tienda .chip.is-active {
     padding: 1.25rem 1.35rem;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-left: 2px solid var(--color-primary);
     border-radius: var(--radius-sm);
     transition: border-color var(--transition), background-color var(--transition);
 }
 
 .tela-card:hover {
     background-color: var(--color-surface-alt);
-    border-left-color: var(--color-primary-strong);
+    border-color: var(--color-primary);
 }
 
 .tela-card__name {

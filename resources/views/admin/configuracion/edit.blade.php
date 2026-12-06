@@ -39,41 +39,41 @@
                             @csrf
                             @method('PUT')
 
-                            <h6 class="fw-bold mb-4 text-primary"><i class="fas fa-file-invoice-dollar me-2"></i> Información Fiscal Tributaria</h6>
+                            <h2 class="h6 fw-bold mb-4 text-primary"><i class="fas fa-file-invoice-dollar me-2"></i> Información Fiscal Tributaria</h2>
                             <div class="row g-4 mb-5">
                                 <div class="col-md-6">
-                                    <label class="form-label fw-bold text-secondary">Razón Social</label>
-                                    <input type="text" class="form-control" name="negocio_nombre" value="{{ old('negocio_nombre', $configuraciones['negocio_nombre']) }}" required>
+                                    <label class="form-label fw-bold text-secondary" for="negocio_nombre">Razón Social</label>
+                                    <input type="text" class="form-control" id="negocio_nombre" name="negocio_nombre" value="{{ old('negocio_nombre', $configuraciones['negocio_nombre']) }}" required>
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label fw-bold text-secondary">Identificación (RUC)</label>
-                                    <input type="text" class="form-control" name="negocio_ruc" value="{{ old('negocio_ruc', $configuraciones['negocio_ruc']) }}" required>
+                                    <label class="form-label fw-bold text-secondary" for="negocio_ruc">Identificación (RUC)</label>
+                                    <input type="text" class="form-control" id="negocio_ruc" name="negocio_ruc" value="{{ old('negocio_ruc', $configuraciones['negocio_ruc']) }}" required>
                                 </div>
                                 <div class="col-md-12">
-                                    <label class="form-label fw-bold text-secondary">Leyenda (Ej. Contribuyente Régimen RIMPE)</label>
-                                    <input type="text" class="form-control" name="negocio_leyenda" value="{{ old('negocio_leyenda', $configuraciones['negocio_leyenda']) }}">
+                                    <label class="form-label fw-bold text-secondary" for="negocio_leyenda">Leyenda (Ej. Contribuyente Régimen RIMPE)</label>
+                                    <input type="text" class="form-control" id="negocio_leyenda" name="negocio_leyenda" value="{{ old('negocio_leyenda', $configuraciones['negocio_leyenda']) }}">
                                 </div>
                             </div>
 
-                            <h6 class="fw-bold mb-4 text-primary"><i class="fas fa-map-marked-alt me-2"></i> Local y Contactos</h6>
+                            <h2 class="h6 fw-bold mb-4 text-primary"><i class="fas fa-map-marked-alt me-2"></i> Local y Contactos</h2>
                             <div class="row g-4 mb-5">
                                 <div class="col-md-6">
-                                    <label class="form-label fw-bold text-secondary">Dirección pública</label>
-                                    <input type="text" class="form-control" name="negocio_direccion_publica" value="{{ old('negocio_direccion_publica', $configuraciones['negocio_direccion_publica']) }}" placeholder="Riobamba, sector…">
+                                    <label class="form-label fw-bold text-secondary" for="negocio_direccion_publica">Dirección pública</label>
+                                    <input type="text" class="form-control" id="negocio_direccion_publica" name="negocio_direccion_publica" value="{{ old('negocio_direccion_publica', $configuraciones['negocio_direccion_publica']) }}" placeholder="Riobamba, sector…">
                                     <div class="form-text mt-2"><i class="fas fa-eye me-1"></i> Se muestra en la web y en los comprobantes.</div>
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label fw-bold text-secondary">Dirección exacta del taller (privada)</label>
-                                    <input type="text" class="form-control" name="negocio_direccion" value="{{ old('negocio_direccion', $configuraciones['negocio_direccion']) }}" required>
+                                    <label class="form-label fw-bold text-secondary" for="negocio_direccion">Dirección exacta del taller (privada)</label>
+                                    <input type="text" class="form-control" id="negocio_direccion" name="negocio_direccion" value="{{ old('negocio_direccion', $configuraciones['negocio_direccion']) }}" required>
                                     <div class="form-text mt-2"><i class="fas fa-lock me-1"></i> Solo la ve el cliente con una cita confirmada en el taller y el panel.</div>
                                 </div>
                                 <div class="col-md-5">
-                                    <label class="form-label fw-bold text-secondary">Teléfono de Soporte</label>
-                                    <input type="text" class="form-control" name="negocio_telefono" value="{{ old('negocio_telefono', $configuraciones['negocio_telefono']) }}" required>
+                                    <label class="form-label fw-bold text-secondary" for="negocio_telefono">Teléfono de Soporte</label>
+                                    <input type="text" class="form-control" id="negocio_telefono" name="negocio_telefono" value="{{ old('negocio_telefono', $configuraciones['negocio_telefono']) }}" required>
                                 </div>
                             </div>
 
-                            <h6 class="fw-bold mb-4 text-primary"><i class="fas fa-image me-2"></i> Identidad Visual</h6>
+                            <h2 class="h6 fw-bold mb-4 text-primary"><i class="fas fa-image me-2"></i> Identidad Visual</h2>
                             <div class="row g-4 align-items-center mb-5">
                                 <div class="col-md-2 text-center">
                                     <img src="{{ asset($configuraciones['negocio_logo']) }}" alt="Logo actual" class="img-thumbnail shadow-sm rounded-4 bg-white" style="max-height: 80px; width: 100%; object-fit: contain;">
@@ -86,7 +86,7 @@
                                 </div>
                             </div>
 
-                            <h6 class="fw-bold mb-4 text-primary"><i class="fas fa-ruler-combined me-2"></i> Modos de venta</h6>
+                            <h2 class="h6 fw-bold mb-4 text-primary"><i class="fas fa-ruler-combined me-2"></i> Modos de venta</h2>
                             <div class="row g-4 mb-5">
                                 <div class="col-md-12">
                                     <input type="hidden" name="venta_por_talla" value="0">
@@ -98,7 +98,7 @@
                                 </div>
                             </div>
 
-                            <h6 class="fw-bold mb-4 text-primary"><i class="fas fa-calculator me-2"></i> Cálculos Comerciales</h6>
+                            <h2 class="h6 fw-bold mb-4 text-primary"><i class="fas fa-calculator me-2"></i> Cálculos Comerciales</h2>
                             <div class="row g-4 mb-5">
                                 <div class="col-md-3">
                                     <label for="iva_actual" class="form-label fw-bold text-secondary">IVA (%)</label>
@@ -141,7 +141,7 @@
                                 </div>
                             </div>
 
-                            <h6 class="fw-bold mb-4 text-primary"><i class="fas fa-globe me-2"></i> Sistema</h6>
+                            <h2 class="h6 fw-bold mb-4 text-primary"><i class="fas fa-globe me-2"></i> Sistema</h2>
                             <div class="row g-4 mb-4">
                                 <div class="col-md-5">
                                     <label for="zona_horaria" class="form-label fw-bold text-secondary">Zona horaria</label>
@@ -167,7 +167,7 @@
                             @csrf
                             @method('PUT')
 
-                            <h6 class="fw-bold mb-4 text-primary"><i class="fas fa-clock me-2"></i> Horario de atención</h6>
+                            <h2 class="h6 fw-bold mb-4 text-primary"><i class="fas fa-clock me-2"></i> Horario de atención</h2>
                             <div class="row g-4 mb-4">
                                 <div class="col-md-6">
                                     <label class="form-label fw-bold text-secondary" for="taller_dias">Días de atención (ISO)</label>
@@ -226,7 +226,7 @@
                         <div class="alert alert-info rounded-3 mb-5 border-0 shadow-sm d-flex align-items-center">
                             <i class="fas fa-info-circle fa-2x me-3 text-info"></i>
                             <div>
-                                <h6 class="fw-bold mb-1">Protección de Cuenta</h6>
+                                <h2 class="h6 fw-bold mb-1">Protección de Cuenta</h2>
                                 <p class="mb-0 small text-dark">Modifique su usuario, correo y contraseña maestra aquí. Al cambiar usuario o contraseña, el sistema cerrará la sesión.</p>
                             </div>
                         </div>
@@ -237,53 +237,53 @@
 
                             <div class="row g-4">
                                 <div class="col-md-6">
-                                    <label class="form-label fw-bold text-secondary">Nombre Completo del Administrador</label>
+                                    <label class="form-label fw-bold text-secondary" for="admin_nombre_completo">Nombre Completo del Administrador</label>
                                     <div class="input-group border rounded">
                                         <span class="input-group-text bg-light border-0"><i class="fas fa-id-badge text-primary"></i></span>
-                                        <input type="text" class="form-control" name="nombre_completo" value="{{ old('nombre_completo', auth()->user()->nombre_completo) }}" required autocomplete="name">
+                                        <input type="text" class="form-control" id="admin_nombre_completo" name="nombre_completo" value="{{ old('nombre_completo', auth()->user()->nombre_completo) }}" required autocomplete="name">
                                     </div>
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="form-label fw-bold text-secondary">Correo Electrónico</label>
+                                    <label class="form-label fw-bold text-secondary" for="admin_correo">Correo Electrónico</label>
                                     <div class="input-group border rounded">
                                         <span class="input-group-text bg-light border-0"><i class="fas fa-envelope text-primary"></i></span>
-                                        <input type="email" class="form-control" name="correo" value="{{ old('correo', auth()->user()->correo) }}" required autocomplete="email">
+                                        <input type="email" class="form-control" id="admin_correo" name="correo" value="{{ old('correo', auth()->user()->correo) }}" required autocomplete="email">
                                     </div>
                                     <div class="form-text mt-2">También sirve para iniciar sesión.</div>
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="form-label fw-bold text-secondary">Nombre de Usuario</label>
+                                    <label class="form-label fw-bold text-secondary" for="admin_nombre_usuario">Nombre de Usuario</label>
                                     <div class="input-group border rounded">
                                         <span class="input-group-text bg-light border-0"><i class="fas fa-user-shield text-primary"></i></span>
-                                        <input type="text" class="form-control" name="nombre_usuario" value="{{ old('nombre_usuario', auth()->user()->nombre_usuario) }}" required autocomplete="username">
+                                        <input type="text" class="form-control" id="admin_nombre_usuario" name="nombre_usuario" value="{{ old('nombre_usuario', auth()->user()->nombre_usuario) }}" required autocomplete="username">
                                     </div>
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="form-label fw-bold text-secondary">Contraseña Actual</label>
+                                    <label class="form-label fw-bold text-secondary" for="admin_current_password">Contraseña Actual</label>
                                     <div class="input-group border rounded">
                                         <span class="input-group-text bg-light border-0"><i class="fas fa-lock text-primary"></i></span>
-                                        <input type="password" class="form-control" name="current_password" required autocomplete="current-password" placeholder="Confirma tu contraseña">
+                                        <input type="password" class="form-control" id="admin_current_password" name="current_password" required autocomplete="current-password" placeholder="Confirma tu contraseña">
                                     </div>
                                     <div class="form-text mt-2">Necesaria para guardar cualquier cambio de credenciales.</div>
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="form-label fw-bold text-secondary">Nueva Contraseña</label>
+                                    <label class="form-label fw-bold text-secondary" for="admin_password">Nueva Contraseña</label>
                                     <div class="input-group border rounded">
                                         <span class="input-group-text bg-light border-0"><i class="fas fa-key text-primary"></i></span>
-                                        <input type="password" class="form-control" name="password" placeholder="Dejar en blanco para no cambiar" autocomplete="new-password">
+                                        <input type="password" class="form-control" id="admin_password" name="password" placeholder="Dejar en blanco para no cambiar" autocomplete="new-password">
                                     </div>
                                     <div class="form-text mt-2">Mínimo 8 caracteres.</div>
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="form-label fw-bold text-secondary">Confirmar Nueva Contraseña</label>
+                                    <label class="form-label fw-bold text-secondary" for="admin_password_confirmation">Confirmar Nueva Contraseña</label>
                                     <div class="input-group border rounded">
                                         <span class="input-group-text bg-light border-0"><i class="fas fa-check-double text-primary"></i></span>
-                                        <input type="password" class="form-control" name="password_confirmation" placeholder="Repite la nueva contraseña" autocomplete="new-password">
+                                        <input type="password" class="form-control" id="admin_password_confirmation" name="password_confirmation" placeholder="Repite la nueva contraseña" autocomplete="new-password">
                                     </div>
                                 </div>
                             </div>
@@ -297,9 +297,9 @@
                     </div>
 
                     <div class="tab-pane fade {{ $tab === 'historial' ? 'show active' : '' }} p-4 p-md-5 bg-white" id="historial" role="tabpanel" aria-labelledby="historial-tab">
-                        <h6 class="fw-bold mb-4 text-primary"><i class="fas fa-clock-rotate-left me-2"></i> Últimos cambios de configuración</h6>
+                        <h2 class="h6 fw-bold mb-4 text-primary"><i class="fas fa-clock-rotate-left me-2"></i> Últimos cambios de configuración</h2>
 
-                        <div class="table-responsive">
+                        <div class="table-responsive" tabindex="0">
                             <table class="table table-hover align-middle mb-0">
                                 <thead class="table-light">
                                     <tr>
@@ -323,7 +323,7 @@
                                         <tr>
                                             <td colspan="5" class="text-center py-5">
                                                 <i class="fas fa-clock-rotate-left fa-3x text-muted mb-3 opacity-50"></i>
-                                                <h5 class="text-muted">Todavía no hay cambios registrados.</h5>
+                                                <p class="h5 text-muted mb-0">Todavía no hay cambios registrados.</p>
                                             </td>
                                         </tr>
                                     @endforelse

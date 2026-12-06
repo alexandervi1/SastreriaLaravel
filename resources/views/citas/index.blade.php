@@ -21,7 +21,6 @@
 
 <div class="section-head">
     <div>
-        <span class="eyebrow">Agenda</span>
         <h1 class="section-head__title">Mis citas</h1>
         <p class="section-head__lead">
             Tomas de medidas, pruebas y consultas. La dirección exacta del taller se comparte al confirmar.

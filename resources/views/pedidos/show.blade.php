@@ -12,7 +12,6 @@
 
 <div class="section-head">
     <div>
-        <span class="eyebrow">Pedido #{{ str_pad($pedido->pedido_id, 5, '0', STR_PAD_LEFT) }}</span>
         <h1 class="section-head__title">Detalle del pedido</h1>
         <p class="section-head__lead">
             Confirmado el {{ $pedido->fecha_pedido->format('d/m/Y') }} a las {{ $pedido->fecha_pedido->format('H:i') }}.

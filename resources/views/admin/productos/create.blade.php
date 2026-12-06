@@ -11,7 +11,7 @@
 @section('content')
 <div class="card border-0 shadow-sm rounded-4 max-w-4xl mx-auto">
     <div class="card-header bg-white py-3 border-bottom">
-        <h5 class="mb-0 fw-bold"><i class="fas fa-shirt text-primary me-2"></i> {{ isset($producto) ? 'Modificar Información del Producto' : 'Registro de Nuevo Producto' }}</h5>
+        <h2 class="h5 mb-0 fw-bold"><i class="fas fa-shirt text-primary me-2"></i> {{ isset($producto) ? 'Modificar Información del Producto' : 'Registro de Nuevo Producto' }}</h2>
     </div>
     <div class="card-body p-4 p-md-5">
         <form action="{{ isset($producto) ? route('admin.productos.update', $producto->producto_id) : route('admin.productos.store') }}" method="POST" enctype="multipart/form-data">
@@ -62,7 +62,7 @@
                 </div>
             </div>
 
-            <h6 class="fw-bold border-bottom pb-2 mb-4 text-primary mt-5"><i class="fas fa-boxes me-2"></i> Inventario y Precios</h6>
+            <h3 class="h6 fw-bold border-bottom pb-2 mb-4 text-primary mt-5"><i class="fas fa-boxes me-2"></i> Inventario y Precios</h3>
             
             <div class="row g-4 mb-4 bg-light p-3 rounded-4">
                 <div class="col-md-6">
@@ -81,7 +81,7 @@
                 @endif
             </div>
 
-            <h6 class="fw-bold border-bottom pb-2 mb-4 text-primary mt-5"><i class="fas fa-ruler-combined me-2"></i> Modos de venta</h6>
+            <h3 class="h6 fw-bold border-bottom pb-2 mb-4 text-primary mt-5"><i class="fas fa-ruler-combined me-2"></i> Modos de venta</h3>
 
             <div class="row g-4 mb-4 bg-light p-3 rounded-4">
                 @if($ventaPorTalla)
@@ -121,7 +121,7 @@
                 </div>
             </div>
 
-            <h6 class="fw-bold border-bottom pb-2 mb-4 text-primary mt-5"><i class="fas fa-image me-2"></i> Fotografía del Producto</h6>
+            <h3 class="h6 fw-bold border-bottom pb-2 mb-4 text-primary mt-5"><i class="fas fa-image me-2"></i> Fotografía del Producto</h3>
 
             <div class="row g-4 align-items-center">
                 @if(isset($producto) && $producto->imagen_url)

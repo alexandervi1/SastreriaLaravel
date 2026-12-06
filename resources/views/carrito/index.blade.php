@@ -9,7 +9,6 @@
 
 <div class="section-head">
     <div>
-        <span class="eyebrow">Tu selección</span>
         <h1 class="section-head__title">Carrito</h1>
         @if($items->isNotEmpty())
             <p class="section-head__lead">
@@ -28,7 +27,6 @@
 
 @if($items->isEmpty())
     <div class="empty-state">
-        <span class="eyebrow">Sin piezas</span>
         <h2 class="empty-state__title">Tu carrito está vacío</h2>
         <p class="mb-4">Elige un modelo del catálogo y configura la tela. Si prefieres verlo en persona, reserva una cita de medidas.</p>
         <div class="d-flex flex-wrap justify-content-center gap-2">

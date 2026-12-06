@@ -5,7 +5,6 @@
 @section('content')
 <div class="section-head">
     <div>
-        <span class="eyebrow">Perfiles</span>
         <h1 class="section-head__title">Mis medidas</h1>
         <p class="section-head__lead">
             Guarda tus medidas una vez y encarga cualquier pieza sin volver a medirte. El taller las valida al confirmar el pedido.

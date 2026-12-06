@@ -20,7 +20,6 @@
 
 <div class="section-head">
     <div>
-        <span class="eyebrow">Hecho para ti</span>
         <h1 class="section-head__title">Catálogo</h1>
         <p class="section-head__lead">
             Cada pieza se corta y se cose a tu medida. Filtra por público y por corte para acotar.
@@ -75,6 +74,7 @@
     @endif
 </div>
 
+<h2 class="visually-hidden">Piezas del catálogo</h2>
 <div class="row g-4">
     @forelse($productos as $producto)
         <div class="col-6 col-lg-4 col-xl-3">
@@ -82,7 +82,6 @@
         </div>
     @empty
         <div class="col-12 text-center py-5">
-            <p class="eyebrow mb-2">Sin resultados</p>
             <p class="text-muted mb-3">No encontramos modelos con ese filtro.</p>
             <a href="{{ route('catalogo') }}" class="btn btn-outline-gold">Ver todo el catálogo</a>
         </div>

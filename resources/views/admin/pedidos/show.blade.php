@@ -17,7 +17,7 @@
     <div class="col-md-4">
         <div class="card border-0 shadow-sm rounded-4 mb-4">
             <div class="card-header bg-white py-3 border-bottom border-light">
-                <h6 class="mb-0 fw-bold text-brand">Información del Cliente</h6>
+                <h2 class="h6 mb-0 fw-bold text-brand">Información del Cliente</h2>
             </div>
             <div class="card-body">
                 <p class="mb-2"><i class="fas fa-user text-muted me-2"></i> <strong>{{ $pedido->usuario->nombre_completo ?? 'N/A' }}</strong></p>
@@ -39,7 +39,7 @@
 
         <div class="card border-0 shadow-sm rounded-4">
             <div class="card-header bg-white py-3 border-bottom border-light">
-                <h6 class="mb-0 fw-bold text-brand">Actualizar Estado</h6>
+                <h2 class="h6 mb-0 fw-bold text-brand">Actualizar Estado</h2>
             </div>
             <div class="card-body bg-light rounded-bottom-4">
                 @php
@@ -73,7 +73,7 @@
         <div class="card border-0 shadow-sm rounded-4">
             <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom border-light">
                 <div>
-                    <h6 class="mb-1 fw-bold text-brand">Pedido: {{ $pedido->numero_comprobante ?? 'S/N' }}</h6>
+                    <h2 class="h6 mb-1 fw-bold text-brand">Pedido: {{ $pedido->numero_comprobante ?? 'S/N' }}</h2>
                     <small class="text-muted"><i class="far fa-calendar-alt me-1"></i>{{ $pedido->fecha_pedido->format('d/m/Y H:i') }}</small>
                 </div>
                 <div>
@@ -93,7 +93,7 @@
                 </div>
             </div>
             <div class="card-body p-0">
-                <div class="table-responsive">
+                <div class="table-responsive" tabindex="0">
                     <table class="table table-borderless table-hover mb-0">
                         <thead class="bg-light text-muted small text-uppercase">
                             <tr>
