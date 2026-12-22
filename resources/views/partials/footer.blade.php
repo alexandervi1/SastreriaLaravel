@@ -4,8 +4,12 @@
             <div class="col-md-5">
                 <p class="brand-wordmark fs-5 mb-2">{{ $negocio['nombre'] }}</p>
                 <p class="small mb-2 text-gold">{{ $negocio['leyenda'] ?: 'Lo que no se ve es lo que da forma.' }}</p>
-                <p class="small mb-1 footer-meta"><i class="fas fa-map-marker-alt me-2"></i>{{ $negocio['direccion'] ?: 'Dirección pendiente de configurar' }}</p>
-                <p class="small mb-0 footer-meta"><i class="fas fa-phone me-2"></i>{{ $negocio['telefono'] ?: 'Teléfono pendiente de configurar' }}</p>
+                @if($negocio['direccion'])
+                    <p class="small mb-1 footer-meta"><i class="fas fa-map-marker-alt me-2"></i>{{ $negocio['direccion'] }}</p>
+                @endif
+                @if($negocio['telefono'])
+                    <p class="small mb-0 footer-meta"><i class="fas fa-phone me-2"></i>{{ $negocio['telefono'] }}</p>
+                @endif
             </div>
             <div class="col-md-4">
                 <p class="fw-bold mb-2">Información</p>

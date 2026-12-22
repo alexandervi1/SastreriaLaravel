@@ -12,6 +12,13 @@
         <p class="auth__lead">Guardamos tus medidas, tus citas y el historial de cada prenda.</p>
     </header>
 
+    @if(config('app.demo'))
+        <div class="alert alert-warning" role="note">
+            Esta tienda es una demostración. Usa datos inventados: ni la cédula, ni la dirección, ni el teléfono
+            tienen que ser reales, y no reutilices una contraseña tuya.
+        </div>
+    @endif
+
     <div class="sheet">
         @if ($errors->any())
             <div class="alert alert-danger" role="alert">

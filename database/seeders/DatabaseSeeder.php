@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
         Configuracion::create(['clave' => 'negocio_nombre', 'valor' => 'Entretela']);
         Configuracion::create(['clave' => 'negocio_ruc', 'valor' => '']);
         Configuracion::create(['clave' => 'negocio_direccion', 'valor' => '']);
-        Configuracion::create(['clave' => 'negocio_direccion_publica', 'valor' => 'Riobamba, sector [COMPLETAR]']);
+        Configuracion::create(['clave' => 'negocio_direccion_publica', 'valor' => 'Riobamba, Ecuador']);
         Configuracion::create(['clave' => 'negocio_telefono', 'valor' => '']);
         Configuracion::create(['clave' => 'negocio_leyenda', 'valor' => 'Lo que no se ve es lo que da forma.']);
         Configuracion::create(['clave' => 'negocio_logo', 'valor' => 'img/negocio/colibri-oro.svg']);

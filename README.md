@@ -74,6 +74,7 @@ migra y siembra la base (catálogo de ejemplo y administrador inicial).
 * **`APP_KEY`:** se toma de `.env`; si falta, el contenedor genera una efímera y lo avisa.
 * **Datos persistentes:** volumen `dbdata` para MySQL y `./public/img` + `./storage`
   montados desde el repositorio.
+* **Aviso de demostración:** `APP_DEMO` (por defecto `true`) muestra en toda la tienda que es un proyecto de demostración.
 * **Catálogo de ejemplo:** `SEED_DEMO` (por defecto `true`; desactivado en producción).
 
 ---

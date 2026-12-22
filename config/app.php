@@ -32,6 +32,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Modo demostración
+    |--------------------------------------------------------------------------
+    |
+    | Avisa en toda la tienda de que el proyecto es una demostración. Pon
+    | APP_DEMO=false solo si un negocio real empieza a usarla.
+    |
+    */
+
+    'demo' => (bool) env('APP_DEMO', true),
+
+    /*
+    |--------------------------------------------------------------------------
     | Proxies de confianza
     |--------------------------------------------------------------------------
     |

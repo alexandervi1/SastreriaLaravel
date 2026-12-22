@@ -73,7 +73,7 @@ class ContenidoSoloMedidaTest extends TestCase
         $response->assertOk();
         $response->assertSee('Las prendas confeccionadas a medida no admiten devolución');
         $response->assertSee('15 días');
-        $response->assertSee('[COMPLETAR %]');
+        $response->assertSee('se pide un anticipo');
         $response->assertDontSee('Ternos por talla');
     }
 
@@ -83,15 +83,37 @@ class ContenidoSoloMedidaTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('no incluyen IVA');
-        $response->assertSee('[COMPLETAR %]');
+        $response->assertSee('se pide un anticipo');
     }
 
-    public function test_quienes_somos_usa_marcadores_sin_nombre_real(): void
+    public function test_quienes_somos_se_presenta_como_demostracion(): void
     {
         $response = $this->get(route('quienes.somos'));
 
         $response->assertOk();
-        $response->assertSee('[COMPLETAR: aprendiz en la sastrería familiar, 30 años de oficio en sacos y abrigos, licenciada en Diseño de Modas]');
+        $response->assertSee('proyecto personal de demostración');
         $response->assertDontSee('Doña');
+    }
+
+    public function test_ninguna_pagina_publica_muestra_textos_pendientes(): void
+    {
+        foreach (['home', 'catalogo', 'quienes.somos', 'ayuda', 'politicas', 'terminos', 'login', 'register'] as $ruta) {
+            $this->get(route($ruta))
+                ->assertOk()
+                ->assertSee('Proyecto de demostración.')
+                ->assertDontSee('[COMPLETAR')
+                ->assertDontSee('[REVISAR')
+                ->assertDontSee('pendiente de configurar');
+        }
+    }
+
+    public function test_el_aviso_de_demostracion_se_puede_desactivar(): void
+    {
+        config(['app.demo' => false]);
+
+        $this->get(route('register'))
+            ->assertOk()
+            ->assertDontSee('Proyecto de demostración.')
+            ->assertDontSee('Esta tienda es una demostración');
     }
 }

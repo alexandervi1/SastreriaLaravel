@@ -24,6 +24,7 @@
 </head>
 <body class="@yield('body_class', 'tienda')">
     
+    @include('partials.aviso-demo')
     @include('partials.navbar')
 
     <main class="container py-4 min-vh-100">

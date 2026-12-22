@@ -183,9 +183,13 @@
     <div>
         <h2 class="closing-band__title">Te esperamos en el taller</h2>
         <ul class="closing-band__list">
-            <li><i class="fas fa-location-dot" aria-hidden="true"></i>{{ $negocio['direccion'] ?: 'Dirección pendiente de configurar' }}</li>
+            @if($negocio['direccion'])
+                <li><i class="fas fa-location-dot" aria-hidden="true"></i>{{ $negocio['direccion'] }}</li>
+            @endif
             <li><i class="fas fa-clock" aria-hidden="true"></i>{{ $diasTexto }}, {{ $horario }}</li>
-            <li><i class="fas fa-phone" aria-hidden="true"></i>{{ $negocio['telefono'] ?: 'Teléfono pendiente de configurar' }}</li>
+            @if($negocio['telefono'])
+                <li><i class="fas fa-phone" aria-hidden="true"></i>{{ $negocio['telefono'] }}</li>
+            @endif
         </ul>
     </div>
     <div>

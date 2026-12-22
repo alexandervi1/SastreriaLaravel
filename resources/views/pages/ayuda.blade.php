@@ -107,7 +107,7 @@
             <h2 class="h4 fw-bold mb-3">Preguntas frecuentes</h2>
             <div class="accordion" id="faq">
                 @foreach([
-                    ['¿Cómo pago mi encargo?', 'Coordinamos el pago por WhatsApp o transferencia. Para comenzar la confección se pide un anticipo del [COMPLETAR %]; el saldo se paga al entregar.'],
+                    ['¿Cómo pago mi encargo?', 'Coordinamos el pago por WhatsApp o transferencia. Para comenzar la confección se pide un anticipo, que el taller confirma al validar el pedido; el saldo se paga al entregar.'],
                     ['¿Puedo devolver una prenda a medida?', 'Las prendas a medida no admiten devolución porque se cortan para ti. Incluyen ajustes gratuitos dentro de los 15 días posteriores a la entrega.'],
                     ['¿Cuánto tarda una prenda?', 'La fecha estimada se muestra en la ficha y al confirmar el pedido. Depende de los días de confección y de la cola del taller.'],
                     ['¿Puedo cancelar una cita?', 'Sí, hasta 24 horas antes desde «Mis citas». Después de ese plazo, avísanos por WhatsApp.'],

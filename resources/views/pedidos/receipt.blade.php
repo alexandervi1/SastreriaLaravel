@@ -42,7 +42,7 @@
         </header>
 
         <div class="doc__band">
-            <p class="doc__doctype">Nota de venta</p>
+            <p class="doc__doctype">Nota de venta{{ config('app.demo') ? ' de demostración, sin validez' : '' }}</p>
             <p class="doc__number">№ {{ $pedido->numero_comprobante }}</p>
         </div>
 
