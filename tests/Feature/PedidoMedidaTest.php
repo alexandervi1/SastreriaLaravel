@@ -209,4 +209,21 @@ class PedidoMedidaTest extends TestCase
         $this->assertTrue($linea->requiere_cita);
         $this->assertNull($linea->medidas);
     }
+
+    public function test_el_carrito_rechaza_un_perfil_sin_las_medidas_de_la_prenda(): void
+    {
+        $this->producto->update(['tipo_prenda' => 'terno_2p']);
+        $this->medida->update(['largo_pantalon' => null]);
+
+        $this->actingAs($this->cliente)
+            ->post(route('carrito.agregar'), [
+                'tipo' => 'medida',
+                'producto_id' => $this->producto->producto_id,
+                'tela_id' => $this->tela->tela_id,
+                'medida_id' => (string) $this->medida->medida_id,
+            ])
+            ->assertSessionHas('error');
+
+        $this->assertSame(0, Carrito::count());
+    }
 }

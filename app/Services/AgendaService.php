@@ -14,6 +14,18 @@ use RuntimeException;
 class AgendaService
 {
     /**
+     * Día pedido en la URL (AAAA-MM-DD). Si falta o no es una fecha, usa el día por defecto.
+     */
+    public static function diaSolicitado(mixed $valor, Carbon $porDefecto): Carbon
+    {
+        if (! is_string($valor) || ! Carbon::hasFormat($valor, 'Y-m-d')) {
+            return $porDefecto->copy()->startOfDay();
+        }
+
+        return Carbon::parse($valor, $porDefecto->getTimezone())->startOfDay();
+    }
+
+    /**
      * Huecos libres de un día según horario, bloqueos y citas activas.
      *
      * @return array<int, array{inicio: Carbon, fin: Carbon}>
@@ -142,6 +154,6 @@ class AgendaService
                 'pedido_id' => $pedido?->pedido_id,
                 'notas' => $notas,
             ]);
-        });
+        }, 3); // Reintenta si dos reservas simultáneas se bloquean entre sí.
     }
 }

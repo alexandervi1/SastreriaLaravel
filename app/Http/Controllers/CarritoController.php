@@ -145,8 +145,8 @@ class CarritoController extends Controller
                 return back()->with('error', 'Ese perfil de medidas no existe o no es tuyo.');
             }
 
-            if (! $medida->tieneMedidasMinimas()) {
-                return back()->with('error', 'El perfil elegido no tiene las medidas mínimas. Complétalo o pide tomar medidas en el taller.');
+            if (! $medida->tieneMedidasMinimas($producto->tipo_prenda)) {
+                return back()->with('error', 'El perfil elegido no tiene las medidas mínimas para esta prenda. Complétalo o pide tomar medidas en el taller.');
             }
         }
 

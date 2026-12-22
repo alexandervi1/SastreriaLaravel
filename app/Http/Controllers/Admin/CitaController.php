@@ -17,9 +17,7 @@ class CitaController extends Controller
     public function index(Request $request)
     {
         $zona = Configuracion::obtenerZonaHoraria();
-        $dia = $request->filled('dia')
-            ? Carbon::parse((string) $request->query('dia'), $zona)->startOfDay()
-            : Carbon::now($zona)->startOfDay();
+        $dia = AgendaService::diaSolicitado($request->query('dia'), Carbon::now($zona));
 
         $vista = $request->query('vista') === 'semana' ? 'semana' : 'dia';
         $estado = in_array($request->query('estado'), Cita::ESTADOS, true) ? $request->query('estado') : null;
@@ -50,9 +48,7 @@ class CitaController extends Controller
     public function create(Request $request)
     {
         $zona = Configuracion::obtenerZonaHoraria();
-        $dia = $request->filled('dia')
-            ? Carbon::parse((string) $request->query('dia'), $zona)->startOfDay()
-            : Carbon::now($zona)->addDay()->startOfDay();
+        $dia = AgendaService::diaSolicitado($request->query('dia'), Carbon::now($zona)->addDay());
 
         $clientes = Usuario::where('rol_id', 2)->orderBy('nombre_completo')->get();
         $lugar = $request->query('lugar') === Cita::LUGAR_DOMICILIO ? Cita::LUGAR_DOMICILIO : Cita::LUGAR_TALLER;
@@ -90,6 +86,11 @@ class CitaController extends Controller
                 $data['lugar'] ?? Cita::LUGAR_TALLER,
                 $data['direccion_cliente'] ?? null
             );
+        } catch (\PDOException $e) {
+            // Hereda de RuntimeException: se atrapa antes para no mostrar SQL.
+            report($e);
+
+            return back()->with('error', 'No pudimos guardar la cita. Inténtalo de nuevo en unos minutos.');
         } catch (RuntimeException $e) {
             return back()->with('error', $e->getMessage());
         }

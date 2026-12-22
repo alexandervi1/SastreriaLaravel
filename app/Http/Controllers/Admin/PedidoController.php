@@ -76,6 +76,11 @@ class PedidoController extends Controller
 
             return redirect()->route('admin.pedidos.show', $pedido->pedido_id)
                              ->with('success', 'Estado del pedido actualizado correctamente.');
+        } catch (\PDOException $e) {
+            // Hereda de RuntimeException: se atrapa antes para no mostrar SQL.
+            report($e);
+
+            return back()->with('error', 'No pudimos actualizar el pedido. Inténtalo de nuevo en unos minutos.');
         } catch (\RuntimeException $e) {
             return back()->with('error', $e->getMessage());
         }

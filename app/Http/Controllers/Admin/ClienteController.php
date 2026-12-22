@@ -27,7 +27,7 @@ class ClienteController extends Controller
             'nombre_usuario'  => 'required|string|max:255|unique:usuario,nombre_usuario',
             'password'        => 'required|string|min:8',
             'direccion'       => 'required|string|max:100',
-            'correo'          => 'required|email|max:100',
+            'correo'          => 'required|email|max:100|unique:usuario,correo',
             'telefono'        => 'nullable|string|max:10',
         ]);
 
@@ -61,7 +61,7 @@ class ClienteController extends Controller
             'nombre_completo' => 'required|string|max:255',
             'nombre_usuario'  => 'required|string|max:255|unique:usuario,nombre_usuario,' . $cliente->usuario_id . ',usuario_id',
             'direccion'       => 'required|string|max:100',
-            'correo'          => 'required|email|max:100',
+            'correo'          => 'required|email|max:100|unique:usuario,correo,' . $cliente->usuario_id . ',usuario_id',
             'telefono'        => 'nullable|string|max:10',
             'password'        => 'nullable|string|min:8',
         ]);

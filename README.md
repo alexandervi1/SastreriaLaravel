@@ -84,6 +84,9 @@ migra y siembra la base (catálogo de ejemplo y administrador inicial).
 * **Usuario:** `admin123`
 * **Contraseña:** `admin123`
 
+Solo existen en instalaciones locales. Con `APP_ENV=production` el sembrado las rechaza y exige
+`INITIAL_ADMIN_USER`, `INITIAL_ADMIN_EMAIL` y una `INITIAL_ADMIN_PASSWORD` de al menos 12 caracteres.
+
 > [!WARNING]
 > Al entrar con estas credenciales aparece una **alerta crítica permanente** hasta que cambies
 > usuario o contraseña en **Configuración → Seguridad**.

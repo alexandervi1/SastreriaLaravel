@@ -190,4 +190,22 @@ class CitaClienteTest extends TestCase
             ->post(route('citas.store'), ['tipo' => 'consulta', 'inicio' => '2026-11-17 11:00:00'])
             ->assertStatus(429);
     }
+
+    public function test_un_dia_invalido_en_la_url_no_rompe_la_pagina(): void
+    {
+        foreach (['dia=abc', 'dia[]=1', 'dia=2026-99-99'] as $query) {
+            $this->actingAs($this->cliente)->get('/citas/nueva?' . $query)->assertOk();
+        }
+    }
+
+    public function test_un_fallo_de_base_de_datos_no_muestra_sql(): void
+    {
+        $this->mock(\App\Services\AgendaService::class)
+            ->shouldReceive('reservar')
+            ->andThrow(new \Illuminate\Database\QueryException('mysql', 'insert into cita', [], new \PDOException('Deadlock')));
+
+        $this->actingAs($this->cliente)
+            ->post(route('citas.store'), ['tipo' => 'consulta', 'inicio' => $this->inicio()])
+            ->assertSessionHas('error', 'No pudimos guardar la cita. Inténtalo de nuevo en unos minutos.');
+    }
 }

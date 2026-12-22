@@ -25,9 +25,7 @@ class CitaClienteController extends Controller
     public function create(Request $request)
     {
         $zona = Configuracion::obtenerZonaHoraria();
-        $dia = $request->filled('dia')
-            ? Carbon::parse((string) $request->query('dia'), $zona)->startOfDay()
-            : Carbon::now($zona)->addDay()->startOfDay();
+        $dia = AgendaService::diaSolicitado($request->query('dia'), Carbon::now($zona)->addDay());
 
         $tipo = in_array($request->query('tipo'), Cita::TIPOS, true) ? $request->query('tipo') : Cita::TIPO_CONSULTA;
         $domicilioActiva = Configuracion::citaDomicilioActiva();
@@ -77,6 +75,11 @@ class CitaClienteController extends Controller
                 $data['lugar'] ?? Cita::LUGAR_TALLER,
                 $data['direccion_cliente'] ?? null
             );
+        } catch (\PDOException $e) {
+            // Hereda de RuntimeException: se atrapa antes para no mostrar SQL.
+            report($e);
+
+            return back()->with('error', 'No pudimos guardar la cita. Inténtalo de nuevo en unos minutos.');
         } catch (RuntimeException $e) {
             return back()->with('error', $e->getMessage());
         }

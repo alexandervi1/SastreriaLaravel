@@ -91,4 +91,21 @@ class AuthTest extends TestCase
 
         $this->assertGuest();
     }
+
+    public function test_registration_rejects_a_duplicated_email(): void
+    {
+        $existente = $this->cliente();
+
+        $this->post('/registro', [
+            'nombre_usuario' => 'otro_usuario',
+            'nombre_completo' => 'Otra Persona',
+            'identificacion' => '0602345678',
+            'password' => 'secret123',
+            'password_confirmation' => 'secret123',
+            'direccion' => 'Calle 2',
+            'correo' => $existente->correo,
+        ])->assertSessionHasErrors('correo');
+
+        $this->assertSame(1, Usuario::where('correo', $existente->correo)->count());
+    }
 }

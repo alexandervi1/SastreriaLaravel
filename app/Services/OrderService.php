@@ -28,8 +28,10 @@ class OrderService
     public function processOrder(Usuario $usuario, string $metodoEntrega = 'retiro', ?string $direccionEnvio = null): Pedido
     {
         return DB::transaction(function () use ($usuario, $metodoEntrega, $direccionEnvio) {
+            // Bloquea el carrito: un doble envío espera y lo encuentra ya vacío.
             $items = Carrito::with(['producto', 'variante', 'tela', 'medida'])
                 ->where('usuario_id', $usuario->usuario_id)
+                ->lockForUpdate()
                 ->get();
 
             if ($items->isEmpty()) {
